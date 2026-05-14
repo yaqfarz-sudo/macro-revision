@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Macro Revision — AQA A-Level</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Amiri:wght@400;700&display=swap');
+
+:root {
+  --bg: #060608;
+  --s1: #0e0c10;
+  --s2: #141218;
+  --s3: #1c1820;
+  --card: #181420;
+  --border: #2e2535;
+  --border2: #3d3048;
+  --gold: #d4a843;
+  --gold2: #f0c97a;
+  --gold3: #fff3c4;
+  --crimson: #7a1515;
+  --crimson2: #a01e1e;
+  --crimson3: #c93333;
+  --crimson4: #e05555;
+  --purple: #4a2080;
+  --purple2: #6b35b0;
+  --green: #1a5c35;
+  --green2: #27a058;
+  --text: #ede8f5;
+  --muted: #7a6e8a;
+  --muted2: #a898b8;
+  --r: 12px;
+  --rsm: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── ZULFIQAR BACKGROUND ── */
+.zulfiqar-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.04;
+}
+
+.zulfiqar-bg svg {
+  width: min(600px, 90vw);
+  height: auto;
+  filter: drop-shadow(0 0 40px rgba(212,168,67,0.8));
+}
+
+/* Atmospheric glow */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse 70% 35% at 50% 0%, rgba(122,21,21,0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 25% at 0% 50%, rgba(74,32,128,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 25% at 100% 50%, rgba(122,21,21,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 50% 100%, rgba(212,168,67,0.06) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.screen { display: none; position: relative; z-index: 1; min-height: 100vh; }
+.screen.active { display: block; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: var(--crimson2); border-radius: 99px; }
+
+/* ── LOADING ── */
+#loading-screen {
+  position: fixed; top:0;left:0;right:0;bottom:0;
+  background: var(--bg);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  transition: opacity 0.5s;
+}
+
+.loading-arabic {
+  font-family: 'Amiri', serif;
+  font-size: 28px;
+  color: var(--gold);
+  opacity: 0;
+  animation: fadeIn 1s 0.3s forwards;
+}
+
+.loading-subtitle {
+  font-size: 13px;
+  color: var(--muted2);
+  opacity: 0;
+  animation: fadeIn 0.8s 0.8s forwards;
+}
+
+.loading-bar-wrap {
+  width: 200px;
+  height: 2px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeIn 0.5s 1s forwards;
+}
+
+.loading-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--crimson3), var(--gold));
+  border-radius: 99px;
+  animation: loadBar 1.5s 1s ease forwards;
+}
+
+@keyframes loadBar { from{width:0} to{width:100%} }
+@keyframes fadeIn { to{opacity:1} }
+
+/* ── HOME ── */
+.home-wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 80px; }
+
+.home-top {
+  padding: 40px 0 28px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+.arabic-header {
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 4px;
+  letter-spacing: 0.05em;
+}
+
+.arabic-trans {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.home-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.home-title .cr { color: var(--crimson4); }
+.home-title .go { color: var(--gold); }
+
+.home-sub { font-size: 14px; color: var(--muted2); margin-top: 8px; line-height: 1.6; }
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--rsm);
+  padding: 14px 10px;
+  text-align: center;
+}
+
+.stat-n {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Progress */
+.prog-wrap { margin-bottom: 20px; }
+.prog-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.prog-row span:last-child { color: var(--gold); font-weight: 500; }
+.prog-track { height: 4px; background: var(--s3); border-radius: 99px; overflow: hidden; position: relative; }
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--crimson) 0%, var(--purple2) 50%, var(--gold) 100%);
+  border-radius: 99px;
+  transition: width 0.8s cubic-bezier(.4,0,.2,1);
+}
+
+/* Motivational */
+.mot {
+  background: linear-gradient(135deg, rgba(122,21,21,0.12), rgba(74,32,128,0.08));
+  border: 1px solid rgba(212,168,67,0.12);
+  border-radius: var(--rsm);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--gold2);
+  font-style: italic;
+  text-align: center;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* Filter tabs */
+.ftabs { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+.ftab {
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted2);
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s;
+}
+.ftab.active { background: var(--crimson2); border-color: var(--crimson2); color: white; }
+
+/* Section */
+.sec-lbl {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 10px;
+}
+.sec-lbl::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* Topic card */
+.tc {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--rsm);
+  padding: 14px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.tc::after { content:''; position:absolute; left:0;top:0;bottom:0; width:3px; background:var(--border); transition:background 0.2s; }
+.tc:hover::after { background: var(--crimson3); }
+.tc:hover { border-color: var(--border2); }
+.tc.done::after { background: var(--gold); }
+.tc.done { border-color: rgba(212,168,67,0.2); }
+.tc.weak::after { background: var(--crimson3); }
+.tc-icon { font-size: 18px; flex-shrink: 0; }
+.tc-info { flex: 1; }
+.tc-name { font-size: 14px; font-weight: 500; }
+.tc-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.tc-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.tc-pct { font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+.tc-pct.good { color: var(--gold); }
+.tc-pct.bad { color: var(--crimson4); }
+.tc-badge { font-size: 10px; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+.b-done { background: rgba(212,168,67,0.12); color: var(--gold); }
+.b-weak { background: rgba(201,51,51,0.12); color: var(--crimson4); }
+.b-new { background: rgba(122,110,138,0.12); color: var(--muted2); }
+
+/* ── TOPIC SCREEN ── */
+.topic-wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 100px; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.back-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--rsm);
+  color: var(--muted2);
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.back-btn:hover { color: var(--text); border-color: var(--border2); }
+
+.topbar-title { font-size: 16px; font-weight: 600; flex: 1; }
+.topbar-meta { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; flex-shrink: 0; }
+
+/* Mode selector */
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.mode-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+.mode-card:hover { border-color: var(--crimson3); background: rgba(201,51,51,0.05); }
+.mode-card.active { border-color: var(--crimson3); background: rgba(201,51,51,0.08); }
+.mode-icon { font-size: 24px; margin-bottom: 6px; }
+.mode-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.mode-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ── SLIDES MODE ── */
+.slides-nav {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.snav-pip {
+  width: 32px; height: 4px;
+  border-radius: 99px;
+  background: var(--s3);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.snav-pip.done { background: var(--gold); }
+.snav-pip.active { background: var(--crimson3); width: 48px; }
+
+.slide-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 28px;
+  min-height: 300px;
+  position: relative;
+  animation: slideIn 0.3s ease;
+  overflow: hidden;
+}
+
+@keyframes slideIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
+
+.slide-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--crimson), var(--gold));
+}
+
+.slide-tag {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--crimson4);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.slide-tag::before { content:''; width:20px; height:1px; background:var(--crimson4); }
+
+.slide-content {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--text);
+}
+
+.slide-content .key { color: var(--gold2); font-weight: 600; }
+.slide-content .formula {
+  display: inline-block;
+  background: rgba(122,21,21,0.2);
+  border: 1px solid rgba(201,51,51,0.3);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--crimson4);
+  margin: 3px 2px;
+}
+.slide-content .example {
+  display: block;
+  background: rgba(74,32,128,0.08);
+  border-left: 2px solid var(--purple2);
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--muted2);
+  margin: 12px 0;
+  font-style: italic;
+}
+.slide-content ul { list-style: none; margin-top: 10px; }
+.slide-content ul li {
+  padding: 5px 0 5px 20px;
+  position: relative;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.slide-content ul li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--crimson3);
+  font-size: 10px;
+  top: 7px;
+}
+
+/* Teacher box */
+.teacher-box {
+  background: rgba(74,32,128,0.08);
+  border: 1px solid rgba(107,53,176,0.2);
+  border-radius: var(--rsm);
+  padding: 14px 16px;
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.teacher-avatar {
+  width: 36px; height: 36px;
+  background: var(--purple2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.teacher-text {
+  font-size: 13px;
+  color: var(--muted2);
+  line-height: 1.65;
+  font-style: italic;
+  flex: 1;
+}
+
+/* Voice btn */
+.voice-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(212,168,67,0.08);
+  border: 1px solid rgba(212,168,67,0.2);
+  border-radius: var(--rsm);
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--gold);
+  font-family: 'Inter', sans-serif;
+  margin-top: 14px;
+  transition: all 0.2s;
+  width: fit-content;
+}
+.voice-btn:hover { background: rgba(212,168,67,0.15); }
+.voice-btn.speaking { background: rgba(212,168,67,0.2); animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+.slide-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  align-items: center;
+}
+
+/* ── QUIZ MODE ── */
+.quiz-wrap { }
+
+.streak-row {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+.streak-pip {
+  width: 26px; height: 5px;
+  border-radius: 99px;
+  background: var(--s3);
+  transition: all 0.3s;
+}
+.streak-pip.hit { background: var(--gold); box-shadow: 0 0 6px rgba(212,168,67,0.5); }
+.streak-pip.miss { background: var(--crimson3); }
+.streak-label { font-size: 11px; color: var(--muted); margin-left: auto; font-family: 'JetBrains Mono', monospace; }
+
+.qcard {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px;
+  margin-bottom: 14px;
+  animation: fadeUp 0.25s ease;
+}
+@keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+.qmeta { font-size: 11px; color: var(--muted); font-family:'JetBrains Mono',monospace; margin-bottom:10px; text-transform:uppercase; letter-spacing:.08em; }
+.qtext { font-size: 17px; font-weight: 500; line-height: 1.5; margin-bottom: 20px; }
+
+.ans-input {
+  width: 100%;
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: var(--rsm);
+  padding: 14px 16px;
+  font-size: 14px;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  resize: vertical;
+  min-height: 90px;
+  transition: border-color 0.2s;
+  line-height: 1.6;
+}
+.ans-input:focus { outline: none; border-color: var(--crimson3); }
+.ans-input.correct-border { border-color: var(--green2); }
+.ans-input.wrong-border { border-color: var(--crimson3); }
+.ans-input.partial-border { border-color: var(--gold); }
+
+.hint-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.hint-btn { background:none; border:none; color:var(--muted); font-size:12px; cursor:pointer; font-family:'Inter',sans-serif; transition:color 0.2s; }
+.hint-btn:hover { color: var(--gold); }
+
+/* Feedback */
+.fb {
+  border-radius: var(--r);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  display: none;
+  animation: fadeUp 0.2s ease;
+}
+.fb.show { display: block; }
+.fb.correct { background: rgba(26,92,53,0.12); border: 1px solid rgba(39,160,88,0.25); }
+.fb.partial { background: rgba(212,168,67,0.07); border: 1px solid rgba(212,168,67,0.2); }
+.fb.incorrect { background: rgba(122,21,21,0.12); border: 1px solid rgba(201,51,51,0.2); }
+
+.fb-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.fb-icon { font-size: 18px; }
+.fb-lbl { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+.correct .fb-lbl { color: var(--green2); }
+.partial .fb-lbl { color: var(--gold); }
+.incorrect .fb-lbl { color: var(--crimson4); }
+.fb-score { margin-left: auto; font-size: 12px; font-family: 'JetBrains Mono', monospace; color: var(--muted2); }
+
+.fb-ans-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; font-weight: 600; }
+.fb-ans-text { font-size: 14px; line-height: 1.7; color: var(--text); }
+
+.kw-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+.kchip { font-size: 11px; padding: 3px 8px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; }
+.kchip.hit { background: rgba(39,160,88,0.15); color: var(--green2); border: 1px solid rgba(39,160,88,0.2); }
+.kchip.miss { background: rgba(201,51,51,0.15); color: var(--crimson4); border: 1px solid rgba(201,51,51,0.2); }
+
+.override-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  margin-top: 10px;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+.override-btn:hover { color: var(--gold); }
+
+/* ── FLASHCARD MODE ── */
+.flashcard-wrap { perspective: 1000px; margin-bottom: 20px; }
+
+.flashcard {
+  width: 100%;
+  min-height: 220px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(.4,0,.2,1);
+  cursor: pointer;
+}
+
+.flashcard.flipped { transform: rotateY(180deg); }
+
+.fc-face {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  min-height: 220px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 32px 28px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.fc-face.back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, rgba(122,21,21,0.15), rgba(74,32,128,0.1));
+  border-color: rgba(212,168,67,0.2);
+}
+
+.fc-front-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 16px; font-family: 'JetBrains Mono', monospace; }
+.fc-question { font-size: 18px; font-weight: 500; line-height: 1.5; }
+.fc-tap { font-size: 12px; color: var(--muted); margin-top: 16px; }
+
+.fc-back-label { font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; }
+.fc-answer { font-size: 15px; line-height: 1.7; color: var(--text); }
+
+.fc-actions { display: flex; gap: 10px; margin-top: 14px; }
+.fc-no { background: rgba(201,51,51,0.12); border: 1px solid rgba(201,51,51,0.25); color: var(--crimson4); padding: 10px 24px; border-radius: var(--rsm); cursor: pointer; font-size: 13px; font-weight: 500; flex: 1; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+.fc-yes { background: rgba(39,160,88,0.12); border: 1px solid rgba(39,160,88,0.25); color: var(--green2); padding: 10px 24px; border-radius: var(--rsm); cursor: pointer; font-size: 13px; font-weight: 500; flex: 1; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+.fc-no:hover { background: rgba(201,51,51,0.2); }
+.fc-yes:hover { background: rgba(39,160,88,0.2); }
+
+.fc-counter { text-align: center; font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-bottom: 14px; }
+
+/* ── FILL IN THE GAPS ── */
+.fitg-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px;
+  margin-bottom: 14px;
+  animation: fadeUp 0.25s ease;
+}
+
+.fitg-sentence {
+  font-size: 16px;
+  line-height: 2.2;
+  color: var(--text);
+}
+
+.gap-input {
+  display: inline-block;
+  background: var(--s1);
+  border: none;
+  border-bottom: 2px solid var(--crimson3);
+  color: var(--text);
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  padding: 2px 8px;
+  min-width: 80px;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s;
+  border-radius: 4px 4px 0 0;
+}
+.gap-input:focus { border-color: var(--gold); }
+.gap-input.correct-g { border-color: var(--green2); color: var(--green2); }
+.gap-input.wrong-g { border-color: var(--crimson3); color: var(--crimson3); }
+
+/* ── MCQ MODE ── */
+.mcq-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px;
+  margin-bottom: 14px;
+  animation: fadeUp 0.25s ease;
+}
+
+.mcq-q { font-size: 17px; font-weight: 500; line-height: 1.5; margin-bottom: 20px; }
+
+.mcq-options { display: flex; flex-direction: column; gap: 8px; }
+
+.mcq-opt {
+  background: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: var(--rsm);
+  padding: 13px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text);
+  transition: all 0.2s;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mcq-opt:hover:not(.disabled) { border-color: var(--border2); background: var(--s3); }
+.mcq-opt.selected-correct { background: rgba(26,92,53,0.15); border-color: var(--green2); color: var(--green2); }
+.mcq-opt.selected-wrong { background: rgba(122,21,21,0.15); border-color: var(--crimson3); color: var(--crimson4); }
+.mcq-opt.reveal-correct { background: rgba(26,92,53,0.08); border-color: rgba(39,160,88,0.3); }
+.mcq-opt.disabled { cursor: default; }
+.mcq-opt-letter {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.selected-correct .mcq-opt-letter { background: var(--green2); color: white; }
+.selected-wrong .mcq-opt-letter { background: var(--crimson3); color: white; }
+
+.mcq-exp {
+  background: rgba(74,32,128,0.08);
+  border: 1px solid rgba(107,53,176,0.2);
+  border-radius: var(--rsm);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--muted2);
+  margin-top: 12px;
+  line-height: 1.65;
+  display: none;
+}
+.mcq-exp.show { display: block; animation: fadeUp 0.2s ease; }
+
+/* ── RESULTS ── */
+.results-wrap { max-width: 500px; margin: 0 auto; padding: 40px 20px 80px; text-align: center; }
+.res-icon { font-size: 52px; margin-bottom: 16px; }
+.res-title { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+.res-sub { font-size: 14px; color: var(--muted2); margin-bottom: 28px; line-height: 1.6; }
+
+.score-ring { width: 120px; height: 120px; margin: 0 auto 24px; position: relative; display: flex; align-items: center; justify-content: center; }
+.score-ring svg { position: absolute; top: 0; left: 0; transform: rotate(-90deg); }
+.score-ring-num { font-size: 26px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--gold); }
+.score-ring-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.wrong-review { background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 20px; margin-bottom: 20px; text-align: left; }
+.wr-title { font-size: 12px; font-weight: 600; color: var(--crimson4); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; }
+.wr-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+.wr-item:last-child { border-bottom: none; padding-bottom: 0; }
+.wr-q { font-size: 13px; font-weight: 500; color: var(--muted2); margin-bottom: 6px; }
+.wr-a { font-size: 13px; color: var(--text); line-height: 1.6; }
+.wr-a span { color: var(--gold2); font-weight: 500; }
+
+.res-actions { display: flex; flex-direction: column; gap: 10px; }
+
+/* ── SHARED BUTTONS ── */
+.btn {
+  padding: 12px 20px;
+  border-radius: var(--rsm);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s;
+}
+.btn-primary { background: var(--crimson2); color: white; }
+.btn-primary:hover { background: var(--crimson3); }
+.btn-gold { background: linear-gradient(135deg, var(--crimson2), var(--gold)); color: white; }
+.btn-ghost { background: var(--card); color: var(--muted2); border: 1px solid var(--border); }
+.btn-ghost:hover { color: var(--text); border-color: var(--border2); }
+.btn-full { width: 100%; }
+
+.act-row { display: flex; gap: 10px; margin-top: 8px; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--s3); border: 1px solid var(--border2);
+  border-radius: 99px; padding: 10px 20px;
+  font-size: 13px; color: var(--text);
+  opacity: 0; transition: all 0.3s; z-index: 100;
+  white-space: nowrap; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Animated number */
+@keyframes countUp { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
+.count-anim { animation: countUp 0.4s ease; }
+</style>
+</head>
+<body>
+
+<!-- Zulfiqar SVG background -->
+<div class="zulfiqar-bg">
+<svg viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Blade -->
+  <path d="M200 20 L230 240 L200 260 L170 240 Z" fill="#d4a843" opacity="0.8"/>
+  <!-- Double edge serrations left -->
+  <path d="M170 240 L150 180 L165 190 L155 150 L168 165 L160 120 L172 140 L167 90 L174 110 L171 60 L176 80 L173 40 L177 55 L175 25 L200 20" fill="#d4a843" opacity="0.6"/>
+  <!-- Double edge serrations right -->
+  <path d="M230 240 L250 180 L235 190 L245 150 L232 165 L240 120 L228 140 L233 90 L226 110 L229 60 L224 80 L227 40 L223 55 L225 25 L200 20" fill="#d4a843" opacity="0.6"/>
+  <!-- Guard crosspiece -->
+  <rect x="155" y="250" width="90" height="16" rx="4" fill="#d4a843" opacity="0.9"/>
+  <!-- Handle -->
+  <rect x="185" y="266" width="30" height="120" rx="6" fill="#d4a843" opacity="0.7"/>
+  <!-- Handle wrapping detail -->
+  <rect x="185" y="280" width="30" height="4" rx="2" fill="#7a1515" opacity="0.6"/>
+  <rect x="185" y="295" width="30" height="4" rx="2" fill="#7a1515" opacity="0.6"/>
+  <rect x="185" y="310" width="30" height="4" rx="2" fill="#7a1515" opacity="0.6"/>
+  <rect x="185" y="325" width="30" height="4" rx="2" fill="#7a1515" opacity="0.6"/>
+  <rect x="185" y="340" width="30" height="4" rx="2" fill="#7a1515" opacity="0.6"/>
+  <rect x="185" y="355" width="30" height="4" rx="2" fill="#7a1515" opacity="0.6"/>
+  <!-- Pommel -->
+  <ellipse cx="200" cy="392" rx="20" ry="10" fill="#d4a843" opacity="0.9"/>
+  <!-- Glow overlay -->
+  <ellipse cx="200" cy="140" rx="40" ry="120" fill="url(#glow)" opacity="0.3"/>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d4a843" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#d4a843" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
+</div>
+
+<!-- Loading -->
+<div id="loading-screen">
+  <div class="loading-arabic">بسم الله الرحمن الرحيم</div>
+  <div class="loading-subtitle">AQA A-Level Macroeconomics · Full Spec</div>
+  <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ══ HOME ══ -->
+<div class="screen active" id="home-screen">
+  <div class="home-wrap">
+    <div class="home-top">
+      <div class="arabic-header">يَا عَلِيُّ</div>
+      <div class="arabic-trans">Ya Ali — O Ali</div>
+      <div class="home-title">AQA Macro <span class="cr">Revision</span><br><span class="go">Command Centre</span></div>
+      <div class="home-sub">Full spec. 5 modes. AI-marked. Nothing skipped. Your exam is in 4 days — let's go.</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-n" id="s-done">0</div><div class="stat-l">Done</div></div>
+      <div class="stat"><div class="stat-n" id="s-streak">0</div><div class="stat-l">Streak 🔥</div></div>
+      <div class="stat"><div class="stat-n" id="s-avg">—</div><div class="stat-l">Avg %</div></div>
+      <div class="stat"><div class="stat-n" id="s-weak">0</div><div class="stat-l">Needs work</div></div>
+    </div>
+
+    <div class="prog-wrap">
+      <div class="prog-row"><span>Overall progress</span><span id="prog-pct">0%</span></div>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="mot" id="mot"></div>
+
+    <div class="ftabs">
+      <button class="ftab active" onclick="setFilter('all',this)">All topics</button>
+      <button class="ftab" onclick="setFilter('weak',this)">⚠ Needs work</button>
+      <button class="ftab" onclick="setFilter('done',this)">✓ Completed</button>
+    </div>
+
+    <div id="topic-container"></div>
+  </div>
+</div>
+
+<!-- ══ TOPIC ══ -->
+<div class="screen" id="topic-screen">
+  <div class="topic-wrap">
+    <div class="topbar">
+      <button class="back-btn" onclick="goHome()">← Home</button>
+      <div class="topbar-title" id="t-title">Topic</div>
+      <div class="topbar-meta" id="t-meta"></div>
+    </div>
+
+    <div class="mode-grid">
+      <div class="mode-card active" id="mode-slides" onclick="setMode('slides')">
+        <div class="mode-icon">📖</div>
+        <div class="mode-name">Slides</div>
+        <div class="mode-desc">Animated notes</div>
+      </div>
+      <div class="mode-card" id="mode-flash" onclick="setMode('flash')">
+        <div class="mode-icon">🃏</div>
+        <div class="mode-name">Flashcards</div>
+        <div class="mode-desc">Flip to reveal</div>
+      </div>
+      <div class="mode-card" id="mode-quiz" onclick="setMode('quiz')">
+        <div class="mode-icon">✍️</div>
+        <div class="mode-name">Written Quiz</div>
+        <div class="mode-desc">AI marked</div>
+      </div>
+      <div class="mode-card" id="mode-mcq" onclick="setMode('mcq')">
+        <div class="mode-icon">🎯</div>
+        <div class="mode-name">MCQ</div>
+        <div class="mode-desc">Multiple choice</div>
+      </div>
+      <div class="mode-card" id="mode-fitg" onclick="setMode('fitg')">
+        <div class="mode-icon">📝</div>
+        <div class="mode-name">Fill the Gap</div>
+        <div class="mode-desc">Complete sentences</div>
+      </div>
+      <div class="mode-card" id="mode-all" onclick="setMode('quiz')">
+        <div class="mode-icon">🏆</div>
+        <div class="mode-name">Mixed Test</div>
+        <div class="mode-desc">All question types</div>
+      </div>
+    </div>
+
+    <div id="mode-content"></div>
+  </div>
+</div>
+
+<!-- ══ RESULTS ══ -->
+<div class="screen" id="results-screen">
+  <div class="results-wrap">
+    <div class="res-icon" id="res-icon">🎯</div>
+    <div class="res-title" id="res-title">Complete!</div>
+    <div class="res-sub" id="res-sub"></div>
+    <div class="score-ring">
+      <svg width="120" height="120" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#1c1820" stroke-width="8"/>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="url(#srg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="314" id="score-circ" stroke-dashoffset="314"/>
+        <defs><linearGradient id="srg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7a1515"/><stop offset="100%" stop-color="#d4a843"/></linearGradient></defs>
+      </svg>
+      <div><div class="score-ring-num" id="res-pct">0%</div><div class="score-ring-lbl">score</div></div>
+    </div>
+    <div class="wrong-review" id="wrong-section" style="display:none">
+      <div class="wr-title">📚 Review these</div>
+      <div id="wrong-list"></div>
+    </div>
+    <div class="res-actions">
+      <button class="btn btn-ghost btn-full" onclick="retryMode()">🔁 Retry</button>
+      <button class="btn btn-gold btn-full" onclick="goHome()">← Back to topics</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ──────────────────────────────────────────────
+// DATA
+// ──────────────────────────────────────────────
+const QUOTES = [
+  '"Do not be people without minds of your own." — Imam Ali (AS)',
+  '"Seek knowledge from the cradle to the grave."',
+  '"Verily, with hardship comes ease." — Quran 94:6',
+  '"The expert in anything was once a beginner."',
+  '"Discipline is the bridge between goals and accomplishment."',
+  '"Every setback is a setup for a comeback."',
+  '"Knowledge is the greatest wealth." — Imam Ali (AS)',
+  '"Success is the sum of small efforts repeated daily."'
+];
+
+const TOPICS = [
+  {
+    id:'circular-flow', name:'Circular Flow of Income', icon:'🔄', section:'Foundations',
+    chunks:[
+      {
+        tag:'Two agents & factor incomes',
+        html:`Two agents in the economy: <span class="key">households</span> and <span class="key">firms</span>.<br><br>
+Households own the <span class="key">factors of production</span> — land, labour, capital, enterprise — and supply them to firms.<br><br>
+Firms pay <span class="key">factor incomes</span> back to households:
+<ul><li>Wages → in return for labour</li><li>Rent → in return for land</li><li>Interest → in return for capital</li><li>Profit → in return for enterprise</li></ul>`,
+        teacher:`Think of it like this — you own your time and skills. You rent them to a firm. The firm pays you wages. You spend those wages. That spending becomes another firm's income. And round it goes. The whole economy is just this loop happening millions of times simultaneously.`
+      },
+      {
+        tag:'The fundamental identity',
+        html:`Households spend income on goods & services<br>→ becomes firms' revenue<br>→ firms produce more → cycle repeats.<br><br>
+<span class="formula">National Income = National Output = National Expenditure</span><br><br>
+These are <span class="key">three ways of measuring the exact same thing</span>. The government uses all three to cross-check GDP estimates.`,
+        teacher:`Imagine a village. Farmer pays carpenter £100. Carpenter spends £100 at baker. Baker spends £100 at farmer. The "income" of the village is £100, the "output" is £100, the "expenditure" is £100 — same number, three different lenses.`
+      },
+      {
+        tag:'Withdrawals (leakages)',
+        html:`Money that <span class="key">leaks OUT</span> of the circular flow:
+<ul><li><span class="key">Saving (S)</span> — households save rather than spend</li>
+<li><span class="key">Taxation (T)</span> — government takes income out</li>
+<li><span class="key">Imports (M)</span> — spending flows out of the domestic economy</li></ul>
+Withdrawals REDUCE national income if not offset by injections.`,
+        teacher:`Every pound saved, taxed, or spent on imports is a pound that doesn't circulate to the next firm. It leaks out. That's why high savings rates and high imports can slow economic growth.`
+      },
+      {
+        tag:'Injections',
+        html:`Money <span class="key">pumped BACK IN</span> to the circular flow:
+<ul><li><span class="key">Investment (I)</span> — firms spending on capital goods</li>
+<li><span class="key">Government spending (G)</span> — public expenditure</li>
+<li><span class="key">Exports (X)</span> — foreign spending enters our economy</li></ul>
+Injections INCREASE national income.`,
+        teacher:`Think of injections as a tap filling a bath, and withdrawals as the plug hole draining it. If the tap flows faster than the drain, the bath fills — national income rises. If the drain is faster, national income falls.`
+      },
+      {
+        tag:'Equilibrium condition',
+        html:`Economy is in <span class="key">macroeconomic equilibrium</span> when:<br><br>
+<span class="formula">S + T + M = I + G + X</span><br><br>
+<span class="key">Injections > withdrawals</span> → national income rises<br>
+<span class="key">Withdrawals > injections</span> → national income falls<br><br>
+This is the foundation of how ALL macroeconomic policy works. Fiscal policy changes G and T. Monetary policy affects I and C. Supply-side affects all components.`,
+        teacher:`This equation is the single most important thing in macro. Every policy you study is just a way of tweaking one side of this equation. Remember it cold.`
+      }
+    ],
+    questions:[
+      {q:"Name the four factor incomes firms pay to households.", a:"Wages (labour), rent (land), interest (capital), profit (enterprise).", kw:['wages','rent','interest','profit']},
+      {q:"State the fundamental national income identity.", a:"National Income = National Output = National Expenditure — three ways of measuring the same thing.", kw:['income','output','expenditure']},
+      {q:"Name the three withdrawals from the circular flow.", a:"Saving, Taxation, Imports.", kw:['saving','taxation','imports']},
+      {q:"Name the three injections into the circular flow.", a:"Investment, Government spending, Exports.", kw:['investment','government','exports']},
+      {q:"State the equilibrium condition for the circular flow.", a:"S + T + M = I + G + X", kw:['s','t','m','i','g','x']},
+      {q:"If withdrawals exceed injections, what happens to national income?", a:"National income falls.", kw:['falls','decreases','fall']}
+    ],
+    fitg:[
+      {sentence:"The two agents in the circular flow are {households} and {firms}.", gaps:["households","firms"]},
+      {sentence:"Wages are paid in return for {labour}, and rent is paid in return for {land}.", gaps:["labour","land"]},
+      {sentence:"The three withdrawals are {saving}, {taxation}, and {imports}.", gaps:["saving","taxation","imports"]},
+      {sentence:"The equilibrium condition is S + T + M = {I} + {G} + {X}.", gaps:["I","G","X"]}
+    ],
+    mcq:[
+      {q:"Which of the following is a WITHDRAWAL from the circular flow?", opts:["Government spending","Investment","Saving","Exports"], correct:2, exp:"Saving is a withdrawal — money leaves the circular flow when households save rather than spend."},
+      {q:"What does the identity 'National Income = National Output = National Expenditure' mean?", opts:["GDP always equals zero","Three different ways of measuring the same economic activity","Government spending equals household income","Exports always equal imports"], correct:1, exp:"The three approaches to measuring GDP all measure the same underlying economic activity from different angles."},
+      {q:"If injections exceed withdrawals, national income will:", opts:["Fall","Stay the same","Rise","Become negative"], correct:2, exp:"More money is being pumped into the flow than is leaking out — so the flow grows and national income rises."}
+    ]
+  },
+  {
+    id:'gdp', name:'GDP & National Income', icon:'📊', section:'Foundations',
+    chunks:[
+      {
+        tag:'What is GDP?',
+        html:`<span class="key">GDP</span> = Gross Domestic Product = the total value of goods and services produced <span class="key">within a country</span> in a given year.<br><br>
+Three methods of measurement:
+<ul><li><span class="key">Expenditure</span> — C + I + G + (X-M)</li>
+<li><span class="key">Income</span> — sum all factor incomes earned</li>
+<li><span class="key">Output</span> — sum value added by every firm</li></ul>
+All three should give the same answer — they're measuring the same activity from different angles.`,
+        teacher:`GDP is the scoreboard of the economy. But like any scoreboard, it doesn't tell you everything. A rising score doesn't mean everyone is winning.`
+      },
+      {
+        tag:'Real vs Nominal GDP',
+        html:`<span class="key">Nominal GDP</span> = GDP at current prices. Misleading — a rise might just mean prices rose, not that we produced more.<br><br>
+<span class="key">Real GDP</span> = GDP adjusted for inflation. Tells us whether actual output increased.<br><br>
+<span class="example">Example: Nominal GDP rises 5% but inflation is 6% → Real GDP actually fell 1% — the economy shrank in real terms.</span>
+Always use <span class="key">real GDP</span> to compare economic performance over time.`,
+        teacher:`Imagine you earn £30,000 this year and £33,000 next year. That's 10% more. But if everything costs 10% more too, you're no better off. That's exactly the nominal vs real distinction.`
+      },
+      {
+        tag:'Limitations of GDP as a welfare measure',
+        html:`GDP is an imperfect measure of living standards:
+<ul><li><span class="key">Income distribution</span> — GDP may rise but gains go to the top 1%</li>
+<li><span class="key">Informal economy</span> — unpaid work, black market not counted</li>
+<li><span class="key">Environmental damage</span> — pollution costs not subtracted</li>
+<li><span class="key">Quality of life</span> — leisure, happiness, mental health ignored</li>
+<li><span class="key">Composition of output</span> — weapons and prisons add to GDP</li></ul>`,
+        teacher:`A country could increase GDP by building more prisons. That's still GDP growth. But does it represent better living standards? This is exactly why economists use other measures alongside GDP.`
+      },
+      {
+        tag:'PPP & international comparisons',
+        html:`<span class="key">Problem</span>: comparing GDP between countries using market exchange rates is misleading because price levels differ.<br><br>
+<span class="key">PPP</span> (Purchasing Power Parity) = adjusts GDP figures for different price levels so international comparisons are meaningful.<br><br>
+<span class="example">Example: £1 buys far more in India than in the UK. So India's GDP looks low in £ terms but much higher once adjusted for what money actually buys there.</span>
+The IMF and World Bank use PPP-adjusted figures for cross-country comparisons.`,
+        teacher:`If your salary is £20,000 in London vs £8,000 in rural India — who is better off? You can't just compare numbers. You need to know what those numbers can actually buy. That's PPP.`
+      }
+    ],
+    questions:[
+      {q:"What does GDP stand for and what does it measure?", a:"Gross Domestic Product — the total value of goods and services produced within a country in a given year.", kw:['gross','domestic','product','value','year']},
+      {q:"Name the three methods of measuring GDP.", a:"Expenditure (C+I+G+X-M), Income (sum factor incomes), Output (sum value added by firms).", kw:['expenditure','income','output']},
+      {q:"Why is real GDP better than nominal GDP for measuring economic performance?", a:"Nominal GDP is at current prices so a rise could just reflect inflation. Real GDP adjusts for inflation and shows whether actual output increased.", kw:['inflation','adjusted','nominal','actual','output']},
+      {q:"Give three limitations of GDP as a measure of living standards.", a:"Ignores income distribution, ignores informal economy, ignores environmental damage, ignores quality of life.", kw:['distribution','informal','environment','quality']},
+      {q:"Why is PPP needed for international comparisons of living standards?", a:"Price levels differ between countries, so the same nominal GDP buys different amounts. PPP adjusts for these differences to allow meaningful comparisons.", kw:['price','levels','meaningful','adjust','differ']}
+    ],
+    fitg:[
+      {sentence:"GDP stands for {Gross} {Domestic} {Product}.", gaps:["Gross","Domestic","Product"]},
+      {sentence:"Real GDP adjusts nominal GDP for {inflation}.", gaps:["inflation"]},
+      {sentence:"The expenditure method of measuring GDP is: C + {I} + {G} + ({X} - {M}).", gaps:["I","G","X","M"]},
+      {sentence:"{PPP} adjusts GDP figures for different price levels between countries.", gaps:["PPP"]}
+    ],
+    mcq:[
+      {q:"Nominal GDP increases by 4% and inflation is 6%. What has happened to real GDP?", opts:["Increased by 2%","Decreased by 2%","Remained unchanged","Increased by 10%"], correct:1, exp:"Real GDP = Nominal GDP growth minus inflation = 4% - 6% = -2%. Real output has fallen."},
+      {q:"Which of the following is a limitation of using GDP to measure living standards?", opts:["GDP only measures goods not services","GDP ignores income distribution","GDP cannot be measured accurately","GDP always overstates economic growth"], correct:1, exp:"GDP doesn't tell us how income is distributed — it could be rising while most people get poorer."},
+      {q:"Why do economists use PPP when comparing GDP between countries?", opts:["To adjust for different population sizes","To adjust for different price levels","To correct for exchange rate speculation","To account for government spending differences"], correct:1, exp:"The same amount of money buys different quantities in different countries. PPP adjusts for this so comparisons are meaningful."}
+    ]
+  },
+  {
+    id:'multiplier', name:'The Multiplier', icon:'✖️', section:'Foundations',
+    chunks:[
+      {
+        tag:'The mechanism',
+        html:`An injection into the circular flow increases national income by a <span class="key">larger amount</span> than the injection itself.<br><br>
+Government spends £1bn on infrastructure<br>→ construction workers receive wages<br>→ they spend on goods & services<br>→ other firms receive that revenue<br>→ their workers are paid<br>→ they spend again → chain continues<br><br>
+The initial £1bn creates a <span class="key">chain of spending that multiplies through the economy</span>.`,
+        teacher:`Think of dropping a stone in a pond. The stone is the injection. The ripples spreading out — getting smaller each time but covering a larger and larger area — that's the multiplier. One injection, many rounds of spending.`
+      },
+      {
+        tag:'The formula & MPC',
+        html:`<span class="key">MPC</span> (Marginal Propensity to Consume) = the proportion of each extra £1 of income that is <span class="key">spent</span> rather than saved, taxed, or used to buy imports.<br><br>
+<span class="formula">Multiplier = 1 ÷ (1 − MPC)</span><br><br>
+<span class="example">MPC = 0.8 → Multiplier = 1 ÷ 0.2 = 5 → £1bn injection → £5bn rise in national income.</span>
+Higher MPC = larger multiplier. The more people spend of each extra pound, the bigger the chain reaction.`,
+        teacher:`If people spend 80p of every extra £1 they earn, then your £1 spending becomes 80p for the next person, who spends 64p, who spends 51p... add it all up and you get £5. That's the power of the multiplier.`
+      },
+      {
+        tag:'What weakens the multiplier (A* evaluation)',
+        html:`The multiplier is weakened by high <span class="key">withdrawals</span>:
+<ul><li><span class="key">High MPS</span> — more saving means less recirculates</li>
+<li><span class="key">High taxation</span> — government takes money out at each round</li>
+<li><span class="key">High import propensity</span> — spending leaks abroad to foreign firms</li>
+<li><span class="key">No spare capacity</span> — at full employment, extra spending causes INFLATION not output growth — the multiplier still works but produces prices not output</li>
+<li><span class="key">Time lags</span> — the full chain takes months or years to complete</li></ul>`,
+        teacher:`The multiplier is like a leaky bucket. Every time money passes through someone's hands, some leaks out through saving, tax, and imports. The bigger the leaks, the smaller the final effect. And if the economy is already at full capacity — the bucket is already full — you just get inflation instead.`
+      }
+    ],
+    questions:[
+      {q:"Explain the multiplier effect.", a:"An injection into the circular flow increases national income by a larger amount due to a chain of spending circulating through the economy.", kw:['larger','chain','spending','injection']},
+      {q:"State the multiplier formula.", a:"Multiplier = 1 ÷ (1 − MPC)", kw:['1','mpc','divide','minus']},
+      {q:"If MPC = 0.8, what is the multiplier and what does it mean?", a:"Multiplier = 5. A £1bn injection leads to a £5bn rise in national income.", kw:['5','billion','national income']},
+      {q:"Name FIVE things that weaken the multiplier.", a:"High MPS (saving), high taxation, high imports, no spare capacity (full employment causes inflation not output), time lags.", kw:['saving','tax','import','capacity','lag']},
+      {q:"Why does the multiplier not increase real output when the economy is at full employment?", a:"All resources are already employed. Extra spending cannot increase output, so it only raises prices — demand-pull inflation occurs instead.", kw:['resources','employed','inflation','prices','output']}
+    ],
+    fitg:[
+      {sentence:"The multiplier formula is: 1 ÷ (1 − {MPC}).", gaps:["MPC"]},
+      {sentence:"If MPC = 0.5, the multiplier = {2}.", gaps:["2"]},
+      {sentence:"The multiplier is weakened by high {saving}, high {taxation}, and high {imports}.", gaps:["saving","taxation","imports"]},
+      {sentence:"At full employment, extra injections cause {inflation} not output growth.", gaps:["inflation"]}
+    ],
+    mcq:[
+      {q:"MPC = 0.75. What is the multiplier?", opts:["2","3","4","5"], correct:2, exp:"Multiplier = 1 ÷ (1-0.75) = 1 ÷ 0.25 = 4"},
+      {q:"Which of the following WEAKENS the multiplier?", opts:["High consumer confidence","High marginal propensity to save","High investment","Low taxation"], correct:1, exp:"High MPS means more of each extra pound is saved rather than spent — less money circulates each round, so the chain reaction is smaller."},
+      {q:"The economy is at full employment. A large fiscal stimulus is injected. The most likely outcome is:", opts:["A large rise in real GDP","Increased unemployment","Demand-pull inflation","A fall in the price level"], correct:2, exp:"With no spare capacity, firms cannot increase output. Extra demand just pushes prices up — demand-pull inflation."}
+    ]
+  },
+  {
+    id:'adas', name:'AD/AS Model', icon:'⚖️', section:'AD/AS Model',
+    chunks:[
+      {
+        tag:'Aggregate Demand — definition & formula',
+        html:`<span class="key">AD</span> = total demand for goods and services in an economy at a given price level.<br><br>
+<span class="formula">AD = C + I + G + (X − M)</span>
+<ul><li><span class="key">C</span> — Consumption (household spending — typically 60-65% of AD)</li>
+<li><span class="key">I</span> — Investment (firm spending on capital goods)</li>
+<li><span class="key">G</span> — Government spending</li>
+<li><span class="key">X−M</span> — Net exports (exports minus imports)</li></ul>
+AD curve slopes <span class="key">downward</span> — as price level rises, quantity of real AD falls.`,
+        teacher:`C is by far the biggest component — over 60% of the UK economy is household spending. So when consumer confidence collapses — like in 2008 — the whole economy feels it instantly.`
+      },
+      {
+        tag:'Why AD slopes downward — 3 reasons',
+        html:`<ul><li><span class="key">Real balance effect</span> — higher price level → money buys less → households feel poorer → reduce spending</li>
+<li><span class="key">Interest rate effect</span> — higher prices → demand for money rises → interest rates rise → borrowing more expensive → C and I fall</li>
+<li><span class="key">International competitiveness effect</span> — higher domestic prices → UK exports more expensive → X falls; imports relatively cheaper → M rises → (X−M) falls → AD falls</li></ul>`,
+        teacher:`Three reasons for the downward slope — but the AQA mark scheme loves the international competitiveness one because it links micro and macro. If the UK price level rises, we become less competitive globally. That's a crucial connection.`
+      },
+      {
+        tag:'Determinants of C and I',
+        html:`<span class="key">Consumption (C) determined by:</span>
+<ul><li>Real disposable income</li><li>Wealth effect (rising asset prices → feel richer)</li>
+<li>Interest rates (lower → cheaper borrowing)</li><li>Consumer confidence</li>
+<li>Inflation expectations (expect rises → buy now)</li><li>Taxation</li></ul>
+<span class="key">Investment (I) determined by:</span>
+<ul><li>Interest rates</li><li><span class="key">Animal spirits</span> (Keynes) — irrational business confidence</li>
+<li><span class="key">Accelerator effect</span> — income rises → firms invest more capital to meet higher demand → investment rises by MORE than income</li>
+<li>Corporation tax</li><li>Technological change</li></ul>`,
+        teacher:`Animal spirits is one of Keynes' most famous ideas. He argued that investment isn't just cold calculation — it's driven by waves of irrational optimism and pessimism. When confidence collapses suddenly — like March 2020 — no interest rate cut can fix it immediately.`
+      },
+      {
+        tag:'SRAS — definition & determinants',
+        html:`<span class="key">SRAS</span> = Short Run Aggregate Supply — upward sloping. At least one factor of production is fixed. Shifts when <span class="key">costs of production</span> change.<br><br>
+<span class="key">SRAS shifts LEFT</span> (costs rise): wages↑, raw material prices↑ (oil), business tax↑, productivity↓<br>
+<span class="key">SRAS shifts RIGHT</span> (costs fall): wages↓, raw material prices↓, business tax↓, productivity↑<br><br>
+Triggered by <span class="key">external supply shocks</span>:
+<span class="example">1973 oil crisis — SRAS shifted violently left → stagflation. COVID 2021 supply chain crisis — same effect.</span>`,
+        teacher:`Every firm's SRAS depends on what it costs to produce. When oil prices spike, every business that uses energy — which is basically all of them — sees costs rise. SRAS shifts left across the whole economy. That's why oil shocks are so devastating.`
+      },
+      {
+        tag:'LRAS — definition, determinants & Keynesian curve',
+        html:`<span class="key">LRAS</span> = vertical line at the economy's <span class="key">productive capacity</span> — maximum output when all resources fully and efficiently employed.<br><br>
+<span class="key">LRAS shifts right</span> (potential growth): better technology, capital investment, labour force growth, education, infrastructure, labour market flexibility, new resources.<br><br>
+<span class="key">Keynesian AS curve</span> — 3 sections:
+<ul><li><span class="key">Horizontal</span> — deep recession, spare capacity. AD rise → output, no inflation.</li>
+<li><span class="key">Upward</span> — approaching capacity. AD rise → some output AND some inflation.</li>
+<li><span class="key">Vertical</span> — full employment. AD rise → only inflation.</li></ul>`,
+        teacher:`The Keynesian curve is the basis of the entire argument for government spending in recessions. In the flat section, you can pump money in without causing inflation — because there are unemployed workers and idle factories waiting to be used.`
+      },
+      {
+        tag:'AD/AS equilibrium & output gaps',
+        html:`Equilibrium where AD crosses SRAS = <span class="key">price level and output level</span> of the economy.<br><br>
+<span class="key">AD shifts right</span>: output↑, price level↑, unemployment↓. Near full capacity → demand-pull inflation.<br>
+<span class="key">AD shifts left</span>: output↓, price level↓, unemployment↑ → recession/deflation risk.<br><br>
+<span class="key">Actual growth</span> = real GDP rises = AD right or economy moves toward LRAS.<br>
+<span class="key">Potential growth</span> = productive capacity rises = LRAS shifts right.<br><br>
+<span class="key">Positive output gap</span> — actual GDP > potential → inflation pressure.<br>
+<span class="key">Negative output gap</span> — actual GDP < potential → unemployment, spare capacity.`,
+        teacher:`The output gap concept is absolutely central to Paper 2. Every single policy question links back to it. Where is the economy on the AS curve right now? That determines whether policy is inflationary or genuinely expansionary.`
+      }
+    ],
+    questions:[
+      {q:"State the AD formula and name the four components.", a:"AD = C + I + G + (X-M). Consumption, Investment, Government spending, Net exports.", kw:['c','i','g','x','m','consumption','investment']},
+      {q:"Give THREE reasons why the AD curve slopes downward.", a:"Real balance effect (feel poorer), interest rate effect (borrowing costly), international competitiveness effect (exports expensive).", kw:['balance','interest','competitiv','downward']},
+      {q:"What is the accelerator effect?", a:"When national income rises, firms need more capital to meet higher demand, so investment rises by a larger amount than the rise in income. Works in reverse too.", kw:['capital','demand','larger','income','reverse']},
+      {q:"Describe the three sections of the Keynesian AS curve.", a:"Horizontal (recession — output rises, no inflation), upward sloping (approaching capacity — both rise), vertical (full employment — only prices rise).", kw:['horizontal','upward','vertical','recession','employment']},
+      {q:"What is the difference between actual and potential economic growth?", a:"Actual = real GDP rises (AD shifts right). Potential = productive capacity rises (LRAS shifts right).", kw:['real gdp','lras','potential','actual','capacity']},
+      {q:"What causes a negative output gap and what problem does it cause?", a:"Actual GDP falls below the productive potential — the economy has spare capacity and unemployment. Linked to cyclical unemployment.", kw:['actual','potential','spare','unemployment','cyclical']}
+    ],
+    fitg:[
+      {sentence:"AD = {C} + {I} + {G} + ({X} - {M}).", gaps:["C","I","G","X","M"]},
+      {sentence:"The Keynesian AS curve is {horizontal} in deep recession, {upward sloping} approaching capacity, and {vertical} at full employment.", gaps:["horizontal","upward sloping","vertical"]},
+      {sentence:"A positive output gap occurs when actual GDP is {above} productive potential, causing {inflationary} pressure.", gaps:["above","inflationary"]},
+      {sentence:"Potential growth occurs when {LRAS} shifts to the right.", gaps:["LRAS"]}
+    ],
+    mcq:[
+      {q:"The economy is near full capacity and AD increases. The most likely result is:", opts:["A large rise in real output","Demand-pull inflation with little output increase","A fall in the price level","Increased unemployment"], correct:1, exp:"Near full capacity, the LRAS is nearly vertical. Extra AD cannot significantly increase output so it mainly raises prices — demand-pull inflation."},
+      {q:"Which of the following would shift SRAS to the LEFT?", opts:["A fall in oil prices","An improvement in labour productivity","A rise in wage rates","A reduction in corporation tax"], correct:2, exp:"Higher wages increase production costs for firms → SRAS shifts left (less supply at every price level)."},
+      {q:"What is the Accelerator effect?", opts:["Higher prices reduce consumption","Investment rises by more than the rise in income that caused it","A fall in consumer confidence reduces investment","Government spending multiplies through the economy"], correct:1, exp:"When national income rises, firms need to expand capacity to meet higher demand. Investment rises by a larger proportion than the rise in income itself."}
+    ]
+  },
+  {
+    id:'growth', name:'Economic Growth & the Cycle', icon:'📆', section:'Economic Performance',
+    chunks:[
+      {
+        tag:'The economic cycle — 4 phases',
+        html:`<span class="key">Boom</span>: high growth, low unemployment, rising inflation, high consumer & business confidence, rising investment.<br><br>
+<span class="key">Downturn</span>: growth slowing, unemployment rising, confidence falling, investment declining.<br><br>
+<span class="key">Recession</span>: <span class="key">two consecutive quarters of negative GDP growth</span>. High unemployment, deflation risk, investment collapses, credit tightens.<br><br>
+<span class="key">Recovery</span>: growth returns, unemployment falls, confidence rebuilds, investment picks up.`,
+        teacher:`The cycle isn't regular or predictable — recessions can last months or years. The 2008 recession was followed by the weakest recovery in UK history, with real wages not returning to pre-crisis levels for over a decade.`
+      },
+      {
+        tag:'Costs, benefits & sustainability',
+        html:`<span class="key">Benefits of growth</span>: higher living standards, lower unemployment, higher tax revenue → better public services, more investment & innovation, poverty reduction.<br><br>
+<span class="key">Costs of growth</span>: inflation (if near full capacity), inequality (gains unevenly distributed), environmental damage (pollution, resource depletion), current account deficit (higher income → more imports).<br><br>
+<span class="key">Sustainable growth</span>: does not deplete resources faster than regeneration, does not cause irreversible environmental damage, does not create unsustainable debt levels.`,
+        teacher:`Growth is good — but not all growth is equal. China's rapid growth lifted hundreds of millions out of poverty but caused devastating pollution. The question isn't just 'how fast are we growing?' but 'who benefits and at what cost?'`
+      },
+      {
+        tag:'Causes of cyclical instability (A*)',
+        html:`<ul><li><span class="key">Excessive credit growth</span> — banks over-lend → asset bubbles → crash when bubble bursts</li>
+<li><span class="key">Asset price bubbles</span> — house/share prices detach from fundamentals</li>
+<li><span class="key">Destabilising speculation</span> — herd behaviour amplifies booms and busts</li>
+<li><span class="key">Animal spirits</span> — irrational confidence swings (Keynes)</li>
+<li><span class="key">Global contagion</span> — financial crises spread internationally</li></ul>
+<span class="example">2008 financial crisis = all five simultaneously. US subprime mortgage bubble burst → credit froze globally → confidence collapsed → deepest recession since 1930s.</span>`,
+        teacher:`The 2008 crisis is your go-to real world example for almost every macro essay. It shows AD collapsing, SRAS disruption, the limits of monetary policy, the role of fiscal stimulus, debt deflation risk — everything.`
+      }
+    ],
+    questions:[
+      {q:"What is the technical definition of a recession?", a:"Two consecutive quarters of negative GDP growth.", kw:['two','consecutive','quarters','negative']},
+      {q:"Name the four phases of the economic cycle.", a:"Boom, downturn, recession, recovery.", kw:['boom','downturn','recession','recovery']},
+      {q:"Give two costs and two benefits of economic growth.", a:"Benefits: higher living standards, lower unemployment. Costs: inflation, inequality, environmental damage, current account deficit.", kw:['living','unemployment','inflation','environment']},
+      {q:"Name three causes of cyclical instability.", a:"Excessive credit growth, asset price bubbles, destabilising speculation, animal spirits, global contagion.", kw:['credit','bubble','speculation','animal','global']}
+    ],
+    fitg:[
+      {sentence:"A recession is defined as {two} consecutive quarters of {negative} GDP growth.", gaps:["two","negative"]},
+      {sentence:"The four phases of the economic cycle are {boom}, {downturn}, {recession}, and {recovery}.", gaps:["boom","downturn","recession","recovery"]}
+    ],
+    mcq:[
+      {q:"Which of the following best describes a positive output gap?", opts:["Actual GDP below productive potential","Actual GDP above productive potential","Zero unemployment","Budget surplus"], correct:1, exp:"Positive output gap = actual GDP > productive potential. The economy is running above its sustainable capacity, causing inflationary pressure."},
+      {q:"Sustainable economic growth is best defined as growth that:", opts:["Maximises GDP in the short run","Does not deplete natural resources faster than they regenerate","Always reduces unemployment","Increases government tax revenues"], correct:1, exp:"Sustainable growth meets present needs without compromising future generations' ability to meet their needs."}
+    ]
+  },
+  {
+    id:'unemployment', name:'Unemployment', icon:'👷', section:'Economic Performance',
+    chunks:[
+      {
+        tag:'Two measures of unemployment',
+        html:`<span class="key">Claimant Count</span>: counts people claiming Job Seeker's Allowance (JSA). Must prove actively seeking work. <span class="key">Underestimates</span> true unemployment — many unemployed don't claim (not eligible, partner earns too much, too proud to claim).<br><br>
+<span class="key">Labour Force Survey (LFS)</span>: surveys people directly. Classifies as unemployed if: out of work for 4 weeks, able to start within 2 weeks, available for at least 1 hour/week. Gives a <span class="key">higher and more accurate</span> figure — includes part-time unemployed.`,
+        teacher:`Neither measure is perfect. The claimant count is clean data but misses a lot. The LFS is broader but based on a survey. AQA loves asking you to evaluate these — always mention that both can be manipulated (governments can change JSA criteria to reduce the claimant count).`
+      },
+      {
+        tag:'5 types of unemployment',
+        html:`<ul><li><span class="key">Frictional</span> — between jobs. Always exists. Temporary, not damaging. E.g. graduate looking for first job.</li>
+<li><span class="key">Structural</span> — long-term industry decline. Workers lack transferable skills. E.g. UK coal, steel, shipbuilding.</li>
+<li><span class="key">Seasonal</span> — certain times of year. E.g. tourism workers in winter, farm workers after harvest.</li>
+<li><span class="key">Cyclical (demand-deficient)</span> — caused by fall in AD during recession. Linked to negative output gap.</li>
+<li><span class="key">Real wage unemployment</span> — wages above market equilibrium (due to NMW or unions) → labour supply > demand.</li></ul>`,
+        teacher:`The type of unemployment matters because the CURE depends on the CAUSE. Cyclical unemployment needs demand-side policy (lower interest rates, fiscal stimulus). Structural unemployment needs supply-side policy (retraining, education). Getting this wrong is expensive and ineffective.`
+      },
+      {
+        tag:'Voluntary vs involuntary & NAIRU',
+        html:`<span class="key">Voluntary</span> — chooses not to work at current wage rate. Encouraged by generous benefits relative to wages, or high income tax reducing incentive to work.<br><br>
+<span class="key">Involuntary</span> — willing & able at current wage but cannot find work. Usually cyclical. Caused by excess labour supply that sticky wages cannot clear.<br><br>
+<span class="key">Natural Rate / NAIRU</span> (Milton Friedman) — unemployment rate when labour market is in equilibrium. Includes frictional + structural. Does NOT include cyclical. Inflation is stable at this rate. Supply-side policies aim to reduce the natural rate.`,
+        teacher:`Friedman's natural rate concept completely changed economic policy. Before it, governments thought they could permanently trade off higher inflation for lower unemployment. Friedman showed that in the long run, you can't — the economy always returns to the natural rate. This links directly to the long-run Phillips curve.`
+      },
+      {
+        tag:'Consequences of unemployment',
+        html:`<span class="key">Individuals</span>: lower income, lower living standards, psychological harm (depression, anxiety), skill atrophy, hysteresis (long-term unemployed find it harder to re-enter work).<br><br>
+<span class="key">Government</span>: higher benefit spending (JSA — opportunity cost), lower income tax revenue, lower VAT revenue (unemployed spend less).<br><br>
+<span class="key">Economy/society</span>: waste of human capital (lost output), negative externalities (crime, social breakdown), hysteresis effects on long-run productive capacity.`,
+        teacher:`Hysteresis is the A* word here. It means unemployment today can cause permanently higher unemployment in future — skills decay, workers become less employable, firms don't invest. A recession's damage can last decades.`
+      }
+    ],
+    questions:[
+      {q:"Why does the Claimant Count underestimate unemployment?", a:"Not everyone who is unemployed is eligible for JSA or bothers to claim it — partners of high earners may not qualify.", kw:['eligible','claim','jsa','qualify']},
+      {q:"Name all 5 types of unemployment.", a:"Frictional, structural, seasonal, cyclical (demand-deficient), real wage unemployment.", kw:['frictional','structural','seasonal','cyclical','real wage']},
+      {q:"What is the NAIRU and who developed it?", a:"Non-Accelerating Inflation Rate of Unemployment — the natural unemployment rate when the labour market is in equilibrium and inflation is stable. Developed by Milton Friedman.", kw:['inflation','equilibrium','natural','stable','friedman']},
+      {q:"What is hysteresis in the context of unemployment?", a:"Long-term unemployment causes workers' skills to decay, making them less employable. A recession's unemployment can permanently raise the natural rate.", kw:['skills','decay','long-term','permanent','natural rate']},
+      {q:"Give two consequences of unemployment for the government.", a:"Higher JSA spending (opportunity cost) and lower tax revenues — less income tax and less VAT from reduced spending.", kw:['jsa','tax','revenue','spending','vat']}
+    ],
+    fitg:[
+      {sentence:"{Cyclical} unemployment is caused by a fall in {AD} and is linked to a negative output gap.", gaps:["Cyclical","AD"]},
+      {sentence:"The NAIRU stands for Non-{Accelerating} Inflation Rate of {Unemployment}.", gaps:["Accelerating","Unemployment"]},
+      {sentence:"{Hysteresis} refers to how long-term unemployment causes skills to decay, making workers harder to re-employ.", gaps:["Hysteresis"]},
+      {sentence:"{Structural} unemployment occurs when there is a long-term decline in an industry, and workers lack transferable skills.", gaps:["Structural"]}
+    ],
+    mcq:[
+      {q:"Which type of unemployment is caused by a fall in aggregate demand?", opts:["Frictional","Structural","Seasonal","Cyclical"], correct:3, exp:"Cyclical (demand-deficient) unemployment is caused by a fall in AD — typically during a recession. It is linked to a negative output gap."},
+      {q:"The natural rate of unemployment includes:", opts:["Cyclical unemployment only","Frictional and structural unemployment","All types of unemployment","Voluntary unemployment only"], correct:1, exp:"The natural rate includes frictional and structural unemployment — those that exist even when the labour market is in equilibrium. It does NOT include cyclical unemployment."},
+      {q:"Why does the Labour Force Survey give a HIGHER unemployment figure than the Claimant Count?", opts:["It counts people in part-time work as unemployed","It includes people not eligible for or not claiming JSA","It double-counts some unemployed workers","It uses a stricter definition of unemployment"], correct:1, exp:"The LFS captures unemployed people who don't claim JSA — those not eligible (partner earns too much) or who simply don't claim."}
+    ]
+  },
+  {
+    id:'inflation', name:'Inflation & Deflation', icon:'💸', section:'Economic Performance',
+    chunks:[
+      {
+        tag:'Key definitions',
+        html:`<span class="key">Inflation</span> = a sustained rise in the general price level, measured by the CPI.<br><br>
+<span class="key">Deflation</span> = a sustained FALL in the general price level (negative inflation rate).<br><br>
+<span class="key">Disinflation</span> = the rate of inflation is FALLING but still positive — prices still rising, just more slowly.<br><br>
+UK target: <span class="formula">CPI = 2%</span> — set by government, managed by Bank of England MPC. If CPI deviates by more than 1% either side (below 1% or above 3%), BoE Governor must write to Chancellor explaining why.`,
+        teacher:`Disinflation vs deflation is a favourite AQA trick question. Disinflation = inflation going from 4% to 2%. Prices are STILL rising — just slower. Deflation = prices actually falling. Very different economic consequences.`
+      },
+      {
+        tag:'Demand-pull inflation',
+        html:`Caused by <span class="key">excess demand</span> in the economy — AD rises faster than AS can respond.<br><br>
+Occurs when economy is at or near <span class="key">full capacity</span> — positive output gap.<br><br>
+On AD/AS diagram: AD shifts right beyond LRAS → price level rises with little output increase.<br><br>
+<span class="example">UK post-COVID 2021-22: pent-up consumer demand + government stimulus → AD surged → inflation hit 11% by 2022. Classic demand-pull + cost-push combination.</span>`,
+        teacher:`The key phrase is "near full capacity." If there's spare capacity — unemployed workers, idle factories — rising demand just puts people to work without pushing prices up. Demand-pull only bites when the economy can't produce more.`
+      },
+      {
+        tag:'Cost-push & imported inflation',
+        html:`<span class="key">Cost-push inflation</span>: rise in production costs → SRAS shifts left → prices rise AND output falls = <span class="key">stagflation</span>.<br>
+Causes: oil price spikes, rising wages above productivity, supply chain disruptions.<br><br>
+<span class="key">Imported inflation</span>: weaker exchange rate → imports more expensive → raises costs for firms → SRAS shifts left.<br>
+<span class="example">Post-Brexit 2016: £ fell ~15% → import prices rose → inflation rose from ~0% to ~3%.</span><br><br>
+<span class="key">Wage-price spiral</span>: workers expect inflation → demand higher wages → costs rise → SRAS left → prices rise → self-fulfilling. This is why <span class="key">inflation expectations</span> matter so much.`,
+        teacher:`Stagflation is the nightmare scenario for policymakers. If you raise interest rates to fight inflation, output falls further and unemployment rises. If you cut rates to boost output, inflation gets worse. You're stuck — both tools make one problem better and the other worse.`
+      },
+      {
+        tag:'Fisher equation & monetarism',
+        html:`<span class="formula">MV = PQ</span><br>
+M = money supply, V = velocity of circulation, P = price level, Q = real output.<br><br>
+<span class="key">Monetarist view</span> (Milton Friedman): if money supply (M) grows faster than real output (Q) and velocity (V) is stable → price level (P) must rise → inflation.<br><br>
+"Inflation is always and everywhere a monetary phenomenon."<br><br>
+Policy implication: control the money supply → control inflation. Basis for <span class="key">quantitative tightening</span> in 2022-23.`,
+        teacher:`Friedman's insight was simple but powerful. If there are 10 goods and £100 in circulation, each good costs £10. If you print £200 but still have 10 goods, each costs £20. More money chasing the same goods = higher prices. This is the quantity theory of money.`
+      },
+      {
+        tag:'Consequences of inflation & deflation',
+        html:`<span class="key">Costs of inflation</span>: erodes real purchasing power of money, redistributes wealth from savers to borrowers, menu costs (constantly updating prices), shoe leather costs (managing cash), reduces international competitiveness, uncertainty → lower investment.<br><br>
+<span class="key">Deflation dangers</span>:
+<ul><li>Consumers delay spending expecting cheaper prices → AD collapses</li>
+<li>Real value of debt rises → debt deflation spiral</li>
+<li>Real wages rise → firms cut jobs</li>
+<li>Bank profits squeezed → credit crunch</li></ul>
+<span class="example">Japan's "lost decades" 1990s-2000s: deflation trap where falling prices → delayed spending → falling output → more deflation.</span>`,
+        teacher:`Deflation sounds like a gift — prices falling! But it's actually terrifying. If your £100 mortgage becomes worth £110 in real terms every year, you get poorer even while sitting still. And when everyone stops spending waiting for prices to fall, the whole economy collapses. Japan was stuck in this trap for 20 years.`
+      }
+    ],
+    questions:[
+      {q:"What is the difference between deflation and disinflation?", a:"Deflation = price level falling (negative inflation). Disinflation = inflation rate falling but still positive — prices still rising, just more slowly.", kw:['falling','negative','positive','slowly','rate']},
+      {q:"What causes demand-pull inflation?", a:"Excess demand — AD rises faster than AS near full capacity, creating a positive output gap.", kw:['excess','demand','ad','capacity','positive','output gap']},
+      {q:"What is stagflation and what causes it?", a:"Rising prices AND falling output simultaneously. Caused by a negative supply shock shifting SRAS left — e.g. 1973 oil price spike or COVID supply disruptions.", kw:['prices','output','sras','supply shock','simultaneously']},
+      {q:"Explain the wage-price spiral.", a:"Workers expect inflation → demand higher wages → wages rise → production costs rise → SRAS left → prices rise → inflation becomes self-fulfilling.", kw:['expect','wages','costs','self','fulfilling','sras']},
+      {q:"State the Fisher equation and what it tells us about inflation.", a:"MV = PQ. If money supply grows faster than real output (assuming stable velocity), the price level must rise — inflation. Friedman: inflation is always a monetary phenomenon.", kw:['mv','pq','money','output','price','friedman']},
+      {q:"Give two specific dangers of deflation.", a:"Consumers delay spending → AD collapses. Real debt burden rises → debt deflation spiral. Real wages rise → firms cut jobs.", kw:['delay','debt','real','burden','collapse','wages']}
+    ],
+    fitg:[
+      {sentence:"The UK inflation target is {2}% {CPI}, set by the {government} and managed by the {Bank of England}.", gaps:["2","CPI","government","Bank of England"]},
+      {sentence:"Cost-push inflation occurs when SRAS shifts {left} due to rising {costs} of production.", gaps:["left","costs"]},
+      {sentence:"The Fisher equation is {MV} = {PQ}.", gaps:["MV","PQ"]},
+      {sentence:"Deflation is dangerous because consumers {delay} spending, causing {AD} to collapse.", gaps:["delay","AD"]}
+    ],
+    mcq:[
+      {q:"Inflation of 6% falls to 3%. This is an example of:", opts:["Deflation","Disinflation","Stagflation","Hyperinflation"], correct:1, exp:"Disinflation = the RATE of inflation is falling. Prices are still rising (at 3%), just more slowly than before."},
+      {q:"What is stagflation?", opts:["Rising output and falling prices","Rising prices and falling output simultaneously","Falling prices and rising unemployment","Rising prices and rising output"], correct:1, exp:"Stagflation = rising prices (inflation) AND falling output (stagnation) at the same time. Caused by a negative supply shock."},
+      {q:"The Fisher equation MV=PQ predicts that if the money supply doubles while output stays constant:", opts:["Unemployment will rise","The price level will double","Interest rates will fall","The exchange rate will appreciate"], correct:1, exp:"If M doubles and Q and V are unchanged, then P must double to maintain the equation. More money chasing the same goods = higher prices."}
+    ]
+  },
+  {
+    id:'bop', name:'Balance of Payments', icon:'⚖️', section:'Economic Performance',
+    chunks:[
+      {
+        tag:'Structure of the BoP',
+        html:`Three accounts:
+<ul><li><span class="key">Current account</span> — trade in goods, services, primary income, secondary income</li>
+<li><span class="key">Capital account</span> — transfers of capital (e.g. debt forgiveness — small)</li>
+<li><span class="key">Financial account</span> — FDI, portfolio investment, hot money flows, reserve assets</li></ul>
+The BoP must always <span class="key">sum to zero</span> — a current account deficit must be exactly financed by a financial account surplus. Money leaving = money entering from a different direction.`,
+        teacher:`Think of it as a household. If you spend more than you earn (current account deficit), you have to borrow or sell assets to finance it (financial account surplus). The balance of payments works exactly the same way.`
+      },
+      {
+        tag:'Current account components',
+        html:`<span class="key">Trade in goods</span> — physical exports minus imports. UK typically in large deficit (we import more goods than we export).<br><br>
+<span class="key">Trade in services</span> — financial services, tourism, insurance. UK typically in surplus (City of London, financial services).<br><br>
+<span class="key">Primary income</span> — wages earned abroad by UK residents, investment income (dividends, interest from overseas investments).<br><br>
+<span class="key">Secondary income</span> — transfers: foreign aid given, remittances, EU contributions.<br><br>
+UK has a <span class="key">persistent current account deficit</span> — structural problem linked to deindustrialisation.`,
+        teacher:`The UK's goods deficit and services surplus is a fundamental structural feature. We stopped making things (deindustrialisation in the 1980s) and became a service economy. Great for the current account services line — but extremely vulnerable when financial services face competition.`
+      },
+      {
+        tag:'Causes of deficit & correction policies',
+        html:`<span class="key">Causes of current account deficit</span>: overvalued exchange rate, high domestic inflation (reduces competitiveness), low productivity (higher unit costs), high consumer spending (sucks in imports), structural deindustrialisation.<br><br>
+<span class="key">Expenditure-switching</span> — redirect spending from imports to domestic goods: depreciate £, tariffs, supply-side policies to improve competitiveness.<br><br>
+<span class="key">Expenditure-reducing</span> — reduce total AD → fewer imports: higher interest rates, contractionary fiscal policy.<br><br>
+<span class="key">Trade-off</span>: expenditure-reducing policies cause lower growth and higher unemployment.`,
+        teacher:`The dilemma is stark. You can cut the current account deficit — but only by making everyone poorer (contractionary policy) or by making imports more expensive through depreciation (which causes inflation). There's no free lunch.`
+      },
+      {
+        tag:'Financial account & hot money',
+        html:`<span class="key">FDI</span> (Foreign Direct Investment) — long-term investment in productive assets (factories, firms). Stable and beneficial — brings jobs, technology, management skills.<br><br>
+<span class="key">Portfolio investment</span> — buying foreign shares/bonds. Less stable than FDI.<br><br>
+<span class="key">Hot money flows</span> — short-term speculative capital chasing highest returns (interest rates or expected exchange rate gains). Extremely volatile — can cause sudden large exchange rate movements and financial instability.<br><br>
+<span class="example">1992 Black Wednesday: speculative hot money flows forced UK out of ERM — £15bn spent defending the pound in one day.</span>`,
+        teacher:`Hot money is the most dangerous capital flow. It can flood in, appreciate your currency, make exports uncompetitive, then flood out overnight, crashing your currency. Small economies with open capital accounts are very vulnerable to this.`
+      }
+    ],
+    questions:[
+      {q:"Name the four components of the current account.", a:"Trade in goods, trade in services, primary income, secondary income.", kw:['goods','services','primary','secondary']},
+      {q:"Why must the balance of payments always sum to zero?", a:"A current account deficit must be exactly financed by a financial account surplus — money flows out must be matched by money flowing back in through capital/financial accounts.", kw:['financial','surplus','financed','match','zero']},
+      {q:"What is the difference between expenditure-switching and expenditure-reducing policies?", a:"Switching: redirect spending from imports to domestic goods (e.g. depreciation, tariffs). Reducing: cut total AD to reduce imports (e.g. higher interest rates, fiscal tightening).", kw:['switch','redirect','reduce','cut','ad']},
+      {q:"What is the difference between FDI and hot money flows?", a:"FDI is long-term investment in productive assets — stable and beneficial. Hot money is short-term speculative capital chasing returns — volatile, can destabilise exchange rates.", kw:['long','short','speculative','stable','volatile','productive']}
+    ],
+    fitg:[
+      {sentence:"The three accounts of the balance of payments are the {current} account, {capital} account, and {financial} account.", gaps:["current","capital","financial"]},
+      {sentence:"The UK has a {persistent} current account {deficit}, partly due to {deindustrialisation}.", gaps:["persistent","deficit","deindustrialisation"]},
+      {sentence:"{Expenditure-switching} policies redirect spending from imports to domestic goods, while {expenditure-reducing} policies cut total AD.", gaps:["Expenditure-switching","expenditure-reducing"]}
+    ],
+    mcq:[
+      {q:"Which of the following would be recorded in the FINANCIAL account of the balance of payments?", opts:["UK exports of financial services","Foreign aid paid by the UK","A Chinese firm building a factory in the UK (FDI)","A UK resident receiving dividends from a US company"], correct:2, exp:"FDI — a foreign firm investing in physical productive assets in the UK — is recorded in the financial account."},
+      {q:"Why does the balance of payments always sum to zero?", opts:["Governments ensure exports always equal imports","A current account deficit must be financed by a financial account surplus","The IMF balances accounts annually","Exchange rates automatically equilibrate trade flows"], correct:1, exp:"Any deficit on the current account must be matched by an equal surplus on the capital/financial account — money flowing out must be matched by money flowing in."}
+    ]
+  },
+  {
+    id:'phillips', name:'Phillips Curve & Policy Conflicts', icon:'⚡', section:'Economic Performance',
+    chunks:[
+      {
+        tag:'Short-run Phillips curve',
+        html:`Shows <span class="key">inverse relationship</span> between unemployment and inflation.<br><br>
+Low unemployment → workers have bargaining power → wages rise → costs rise → inflation rises.<br>
+High unemployment → workers accept lower wages → costs stagnate → inflation falls.<br><br>
+Policy <span class="key">trade-off</span>: reducing unemployment tends to increase inflation — and vice versa.<br><br>
+<span class="example">UK 1960s: empirical data seemed to confirm a stable trade-off. Governments believed they could choose any point on the curve.</span>`,
+        teacher:`For a while, this seemed like the holy grail of economic policy — a menu of options. Want lower unemployment? Accept slightly higher inflation. Want price stability? Accept slightly higher unemployment. Simple. Until the 1970s destroyed this idea completely.`
+      },
+      {
+        tag:'Long-run Phillips curve (Friedman)',
+        html:`Friedman & Phelps: the short-run trade-off <span class="key">breaks down in the long run</span>.<br><br>
+Long-run Phillips curve is <span class="key">vertical</span> at the natural rate of unemployment (NAIRU).<br><br>
+If government expands AD to reduce unemployment below natural rate:<br>
+→ inflation rises → workers demand higher wages to maintain real wages → SRPC shifts upward → higher inflation but unemployment returns to natural rate.<br><br>
+Result: <span class="key">higher inflation, same unemployment</span>. Monetary policy cannot permanently reduce unemployment below the natural rate.`,
+        teacher:`The stagflation of the 1970s proved Friedman right. Governments had been expanding AD to keep unemployment low. Workers kept demanding higher wages to match inflation. Result: both inflation and unemployment rose simultaneously. The short-run trade-off had broken down.`
+      },
+      {
+        tag:'Macroeconomic policy conflicts',
+        html:`<ul><li><span class="key">Growth vs inflation</span> — boosting AD increases growth but risks demand-pull inflation near full capacity</li>
+<li><span class="key">Unemployment vs inflation</span> — expanding AD reduces unemployment but raises inflation (Phillips curve)</li>
+<li><span class="key">Growth vs current account</span> — higher growth → higher incomes → more imports → worsens BoP</li>
+<li><span class="key">Growth vs environment</span> — more production → more carbon emissions, resource depletion</li>
+<li><span class="key">Low unemployment vs inequality</span> — full employment may require low wages in some sectors</li></ul>`,
+        teacher:`These conflicts explain why economic policy is so hard. Every tool that fixes one problem makes another worse. Higher interest rates cut inflation but kill growth. Lower taxes boost growth but worsen inequality. The art of policymaking is choosing which conflicts to accept.`
+      },
+      {
+        tag:'Reconciling conflicts — A* evaluation',
+        html:`<span class="key">Supply-side policies</span> can reconcile conflicts:
+<ul><li>LRAS shifts right → more output WITHOUT more inflation</li>
+<li>Lower natural rate → less unemployment without inflation pressure</li>
+<li>Improved competitiveness → growth without worsening current account</li></ul>
+<span class="key">Monetarist view</span>: in the long run all objectives are compatible — focus on price stability and supply-side, let economy self-correct.<br>
+<span class="key">Keynesian view</span>: conflicts are real and persistent in the long run — active demand management required.`,
+        teacher:`This is the deepest debate in macroeconomics. Monetarists say leave it alone — markets self-correct. Keynesians say markets can get stuck for decades. The 2008 crisis gave Keynesians strong ammunition. The inflation of 2022 gave monetarists theirs.`
+      }
+    ],
+    questions:[
+      {q:"What does the short-run Phillips curve show?", a:"An inverse relationship between unemployment and inflation — lower unemployment is associated with higher inflation.", kw:['inverse','unemployment','inflation']},
+      {q:"Why is the long-run Phillips curve vertical?", a:"Workers adjust inflation expectations over time. Government cannot permanently hold unemployment below the natural rate — attempts just raise inflation expectations, shifting SRPC up.", kw:['vertical','natural','expectations','long run','permanent','shift']},
+      {q:"Name four macroeconomic policy conflicts.", a:"Growth vs inflation, unemployment vs inflation, growth vs current account, growth vs environment, growth vs equality.", kw:['inflation','unemployment','current account','environment','equality']},
+      {q:"How do supply-side policies help reconcile macro policy conflicts?", a:"Shifting LRAS right allows more output without inflation, lowers the natural rate, and improves competitiveness — potentially achieving multiple objectives simultaneously.", kw:['lras','output','inflation','competitiveness','natural rate','simultaneously']}
+    ],
+    fitg:[
+      {sentence:"The short-run Phillips curve shows an {inverse} relationship between {unemployment} and {inflation}.", gaps:["inverse","unemployment","inflation"]},
+      {sentence:"The long-run Phillips curve is {vertical} at the {natural} rate of unemployment.", gaps:["vertical","natural"]},
+      {sentence:"Supply-side policies shift {LRAS} right, allowing more output without causing {inflation}.", gaps:["LRAS","inflation"]}
+    ],
+    mcq:[
+      {q:"The long-run Phillips curve is vertical because:", opts:["Unemployment and inflation are unrelated","Workers adjust wage expectations to match inflation, returning unemployment to the natural rate","Governments cannot influence unemployment","Inflation always causes unemployment to rise"], correct:1, exp:"Friedman showed that when government tries to hold unemployment below the natural rate, workers adjust their inflation expectations upward. The SRPC shifts up, returning unemployment to the natural rate but with higher inflation."},
+      {q:"Which policy conflict is shown by the Phillips curve?", opts:["Growth vs environment","Growth vs current account","Unemployment vs inflation","Budget deficit vs national debt"], correct:2, exp:"The Phillips curve directly illustrates the trade-off between unemployment and inflation — attempts to reduce one tend to worsen the other in the short run."}
+    ]
+  },
+  {
+    id:'monetary', name:'Monetary Policy', icon:'🏦', section:'Policy',
+    chunks:[
+      {
+        tag:'Definition & objectives',
+        html:`<span class="key">Monetary policy</span> = actions by the central bank to influence <span class="key">interest rates, money supply/credit, and the exchange rate</span> to achieve macroeconomic objectives.<br><br>
+UK: managed by <span class="key">Bank of England Monetary Policy Committee (MPC)</span>.<br>
+Primary objective: <span class="formula">CPI inflation = 2%</span> (set by government).<br>
+BoE has been <span class="key">operationally independent</span> since 1997 — government sets the TARGET, BoE decides HOW to achieve it.<br><br>
+Why independence? Removes political short-termism — politicians might cut rates before elections regardless of inflation.`,
+        teacher:`BoE independence was one of Gordon Brown's first acts as Chancellor in 1997. The theory: politicians have incentives to boost the economy before elections (causing inflation). Independent central bankers just focus on the inflation target. Most economists consider this a success.`
+      },
+      {
+        tag:'Bank rate & transmission mechanism',
+        html:`MPC meets monthly, votes on <span class="key">bank rate</span> — the rate at which BoE lends to commercial banks. All UK interest rates move in response.<br><br>
+<span class="key">Rate rise</span>: borrowing expensive → C & I fall → AD falls → inflation falls. But also: growth falls, unemployment rises.<br>
+<span class="key">Rate cut</span>: borrowing cheaper → C & I rise → AD rises → output & employment rise. But also: inflation risk.<br><br>
+<span class="key">Transmission channels</span>:
+<ul><li>Asset prices — lower rates → bond/house prices rise → wealth effect → C rises</li>
+<li>Exchange rate — lower rates → capital outflows → £ depreciates → X rises, M falls → AD rises</li>
+<li>Expectations — signals looser policy → confidence rises</li>
+<li>Credit availability — banks lend more readily</li></ul>`,
+        teacher:`The transmission mechanism is how a rate change actually affects you. When the MPC cut rates to 0.1% in 2020, your mortgage got cheaper, your savings earned almost nothing, the pound fell, and exporters benefited. All through one decision.`
+      },
+      {
+        tag:'Unconventional monetary policy',
+        html:`When bank rate hits the <span class="key">zero lower bound</span> (near 0%), conventional policy runs out of power.<br><br>
+<span class="key">Quantitative Easing (QE)</span>: BoE creates money electronically → buys government bonds from banks → banks have more reserves → lend more → stimulates AD. UK used £895bn of QE (2009-2021).<br><br>
+<span class="key">Forward guidance</span>: BoE signals future rate path → businesses and households plan ahead → reduces uncertainty → boosts investment and consumption.<br><br>
+<span class="key">Funding for Lending</span>: BoE provides cheap funds to commercial banks CONDITIONAL on them lending to households and businesses.`,
+        teacher:`QE was deeply controversial. Critics said: you're printing money — that causes inflation. Supporters said: we're not in normal times — deflation is the greater risk. Post-COVID, with inflation hitting 11%, the critics started looking more right.`
+      },
+      {
+        tag:'Evaluation of monetary policy',
+        html:`<span class="key">Strengths</span>: quick to implement (monthly MPC meetings), politically independent (credible), flexible (can adjust frequently), affects economy-wide rather than specific sectors.<br><br>
+<span class="key">Weaknesses</span>:
+<ul><li><span class="key">Time lags</span> — full effect takes 18-24 months</li>
+<li><span class="key">Zero lower bound</span> — conventional policy runs out of room</li>
+<li><span class="key">Liquidity trap</span> — banks may hoard reserves rather than lending</li>
+<li><span class="key">Worsens inequality</span> — QE inflates asset prices, benefiting the wealthy disproportionately</li>
+<li><span class="key">Cannot target specific sectors</span> — a blunt instrument</li></ul>`,
+        teacher:`The 18-24 month lag is crucial. The MPC is essentially steering a ship through fog with an 18-month delay on the steering wheel. They have to predict where the economy will be nearly two years from now. That's why they get it wrong sometimes.`
+      }
+    ],
+    questions:[
+      {q:"What is the MPC's primary objective and how is it set?", a:"To maintain CPI inflation at 2% — the target is set by the government, but the BoE decides independently how to achieve it.", kw:['2%','cpi','inflation','government','independent']},
+      {q:"Explain how a rise in bank rate reduces inflation.", a:"Higher bank rate → borrowing more expensive → consumption and investment fall → AD falls → demand-pull inflation reduced. Also: higher rates attract hot money → £ appreciates → imported inflation falls.", kw:['borrowing','consumption','investment','ad','falls']},
+      {q:"What is quantitative easing and why was it used?", a:"BoE creates money electronically and buys government bonds → banks get more reserves → lend more → AD stimulated. Used when bank rate hit zero lower bound (2009, 2020).", kw:['bonds','reserves','lend','zero','electronically','2009']},
+      {q:"Give three weaknesses of monetary policy.", a:"Time lags (18-24 months), zero lower bound problem, liquidity trap, worsens inequality through QE and asset price inflation.", kw:['lag','zero','liquidity','inequality','18']}
+    ],
+    fitg:[
+      {sentence:"The Bank of England has been operationally {independent} since {1997}.", gaps:["independent","1997"]},
+      {sentence:"Quantitative easing involves the BoE creating money to buy government {bonds}, giving banks more {reserves}.", gaps:["bonds","reserves"]},
+      {sentence:"The full effect of a change in bank rate takes approximately {18}-{24} months.", gaps:["18","24"]}
+    ],
+    mcq:[
+      {q:"Why was the Bank of England given operational independence in 1997?", opts:["To allow it to set its own inflation target","To remove political short-termism from interest rate decisions","To give it control over fiscal policy","To allow it to print unlimited money"], correct:1, exp:"Politicians have incentives to boost the economy before elections regardless of inflation. Independent central bankers focus purely on the inflation target, making monetary policy more credible."},
+      {q:"What is the 'zero lower bound' problem in monetary policy?", opts:["Interest rates cannot exceed 10%","Interest rates cannot easily go below 0%, limiting conventional monetary policy","The BoE cannot buy bonds below zero yield","Inflation cannot fall below zero"], correct:1, exp:"Once bank rate approaches zero, cutting it further becomes very difficult (negative rates have major side effects). Conventional monetary policy loses its main tool."},
+      {q:"Quantitative easing primarily works by:", opts:["Reducing income tax rates","Increasing government spending on infrastructure","Creating money to buy bonds, increasing bank reserves and lending capacity","Directly paying money to households"], correct:2, exp:"QE: BoE creates money → buys government bonds from banks → banks receive reserves → lend more to households and firms → AD increases."}
+    ]
+  },
+  {
+    id:'fiscal', name:'Fiscal Policy', icon:'🏛️', section:'Policy',
+    chunks:[
+      {
+        tag:'Definition & fiscal stance',
+        html:`<span class="key">Fiscal policy</span> = government manipulation of <span class="key">taxation (T), government spending (G), and the budget balance</span> to influence the economy.<br><br>
+<span class="key">Expansionary</span>: increase G and/or cut T → AD rises → used to stimulate in recession.<br>
+<span class="key">Contractionary</span>: cut G and/or raise T → AD falls → used to reduce inflation.<br>
+<span class="key">Neutral</span>: no net change in budget position — neither stimulating nor restraining.<br><br>
+Fiscal policy can also influence LRAS through supply-side spending (education, infrastructure, R&D).`,
+        teacher:`Fiscal policy is the government's most powerful tool — but also the most politically difficult. Cutting spending or raising taxes is electoral poison. That's why governments often rely on monetary policy — the BoE takes the pain, not politicians.`
+      },
+      {
+        tag:'Budget balance & national debt',
+        html:`<span class="key">Budget deficit</span>: G > T → government borrows from financial markets (issues gilts).<br>
+<span class="key">Budget surplus</span>: T > G → government repays debt.<br>
+<span class="key">National debt</span>: accumulated stock of all past borrowing. UK national debt ~100% of GDP.<br><br>
+<span class="key">Cyclical deficit</span>: caused by economic cycle — rises automatically in recession (benefits up, tax down), falls in boom. Self-correcting.<br>
+<span class="key">Structural deficit</span>: exists even at full employment — fundamental spending > revenue imbalance. Requires active policy to correct.<br><br>
+<span class="key">Office for Budget Responsibility (OBR)</span>: independent body that forecasts public finances and assesses fiscal sustainability.`,
+        teacher:`The distinction between cyclical and structural deficits is crucial. You can't fix a structural deficit by waiting for growth — it'll still be there at full employment. The 2010 coalition government's austerity was partly based on the argument that the UK had a large structural deficit.`
+      },
+      {
+        tag:'Automatic stabilisers',
+        html:`Features of the tax/benefit system that <span class="key">automatically reduce AD fluctuations without deliberate policy action</span>.<br><br>
+<span class="key">In recession</span>: unemployment rises → benefits automatically increase → income maintained → multiplied reduction in AD is cushioned. Tax revenue automatically falls → less withdrawn from economy.<br><br>
+<span class="key">In boom</span>: employment rises → benefits fall automatically → tax revenue rises → AD dampened automatically.<br><br>
+Contrast: <span class="key">discretionary fiscal policy</span> = deliberate, one-off changes to G or T (e.g. 2020 furlough scheme).`,
+        teacher:`Automatic stabilisers are the unsung heroes of macroeconomic stability. Without them, every recession would be worse — unemployment would collapse spending with nothing to cushion the fall. The UK's relatively generous welfare state is actually an economic stabiliser, not just a moral choice.`
+      },
+      {
+        tag:'Types of taxation & evaluation',
+        html:`<span class="key">Direct taxes</span> — on income/wealth: income tax, corporation tax, inheritance tax, capital gains tax.<br>
+<span class="key">Indirect taxes</span> — on spending: VAT (20%), excise duties (fuel, alcohol, tobacco).<br><br>
+<span class="key">Progressive</span>: higher earners pay higher % of income (e.g. income tax — basic 20%, higher 40%, additional 45%).<br>
+<span class="key">Regressive</span>: lower earners pay higher % of income (e.g. VAT — everyone pays 20% but it's a larger % of a low earner's income).<br>
+<span class="key">Proportional</span>: same % regardless of income.<br><br>
+<span class="key">Weaknesses of fiscal policy</span>: time lags (parliament needed), crowding out (borrowing → higher interest rates → less private investment), Ricardian equivalence (households save fiscal stimulus anticipating future taxes), political constraints.`,
+        teacher:`Ricardian equivalence is controversial but brilliant. The idea: if government borrows £100bn to stimulate the economy, rational households realise they'll face £100bn in future taxes. So they save the stimulus rather than spending it. The multiplier = 0. Most economists think this is too extreme in practice, but it contains a real insight.`
+      }
+    ],
+    questions:[
+      {q:"What is the difference between expansionary and contractionary fiscal policy?", a:"Expansionary: increase G or cut T to raise AD — used in recession. Contractionary: cut G or raise T to reduce AD — used to fight inflation.", kw:['increase','cut','ad','recession','inflation']},
+      {q:"What is the difference between a cyclical and structural budget deficit?", a:"Cyclical: caused by economic cycle, disappears when economy recovers. Structural: exists even at full employment — a fundamental imbalance requiring active correction.", kw:['cycle','recovers','full employment','fundamental','structural']},
+      {q:"What are automatic stabilisers? Give two examples.", a:"Features of tax/benefit system that automatically reduce AD fluctuations. In recession: unemployment benefits rise automatically (maintaining spending). Tax revenue falls automatically (less withdrawn from economy).", kw:['automatic','benefit','tax','fluctuation','recession']},
+      {q:"What is crowding out?", a:"Government borrowing increases demand for loanable funds → interest rates rise → private sector investment falls. Government spending 'crowds out' private investment.", kw:['interest','rates','private','investment','loanable','rise']}
+    ],
+    fitg:[
+      {sentence:"A {structural} deficit exists even at full employment, while a {cyclical} deficit is caused by the economic cycle.", gaps:["structural","cyclical"]},
+      {sentence:"{Automatic} stabilisers reduce AD fluctuations without deliberate government action.", gaps:["Automatic"]},
+      {sentence:"VAT is a {regressive} tax because lower earners pay a higher {percentage} of their income.", gaps:["regressive","percentage"]},
+      {sentence:"The {OBR} is an independent body that forecasts UK public finances.", gaps:["OBR"]}
+    ],
+    mcq:[
+      {q:"Which of the following is an example of an automatic stabiliser?", opts:["The government announces a new infrastructure programme","Unemployment benefits automatically rising during a recession","The MPC cutting interest rates","Parliament voting to reduce income tax"], correct:1, exp:"Unemployment benefits rise automatically when unemployment rises — no deliberate policy decision needed. This cushions the fall in spending during a recession."},
+      {q:"What is 'crowding out' in the context of fiscal policy?", opts:["Government spending directly replacing private sector spending","Government borrowing raises interest rates, reducing private investment","Higher taxes reduce consumer spending","Public sector workers replacing private sector workers"], correct:1, exp:"When government borrows heavily, it competes with private firms for funds → interest rates rise → firms find borrowing more expensive → private investment falls."},
+      {q:"The UK government runs a budget deficit even when the economy is at full employment. This is called a:", opts:["Cyclical deficit","Primary deficit","Structural deficit","Trade deficit"], correct:2, exp:"A structural deficit exists regardless of the economic cycle — it reflects a fundamental imbalance between government spending and tax revenue."}
+    ]
+  },
+  {
+    id:'supply-side', name:'Supply-Side Policies', icon:'⚙️', section:'Policy',
+    chunks:[
+      {
+        tag:'What are supply-side policies?',
+        html:`<span class="key">Supply-side policies</span>: government policies aimed at increasing the <span class="key">productive capacity</span> of the economy → shifting LRAS right → achieving <span class="key">potential growth</span>.<br><br>
+Goals: increase potential output, reduce natural rate of unemployment, improve international competitiveness, reduce inflationary pressure (can grow without inflation).<br><br>
+<span class="key">Key distinction</span>: supply-side POLICIES (deliberate government action) vs supply-side IMPROVEMENTS (private sector innovation, investment — happens independently of government).`,
+        teacher:`Supply-side policies are the long game. They don't boost the economy next quarter — they reshape its fundamental productive capacity over years and decades. That's why they're politically difficult: the costs are immediate (spending, disruption) but the benefits are distant.`
+      },
+      {
+        tag:'Free market supply-side policies',
+        html:`Aim to <span class="key">reduce market distortions</span> and improve incentives:
+<ul><li><span class="key">Income tax cuts</span> — increase incentive to work → reduce voluntary unemployment</li>
+<li><span class="key">Corporation tax cuts</span> — more retained profit → more investment</li>
+<li><span class="key">Privatisation</span> — profit motive replaces bureaucracy → efficiency improvements</li>
+<li><span class="key">Deregulation</span> — remove red tape → lower costs, easier entry → more competition</li>
+<li><span class="key">Labour market reforms</span> — reduce union power, flexible hiring/firing → reduce real wage unemployment</li>
+<li><span class="key">Welfare reform</span> — reduce relative generosity of benefits → reduce voluntary unemployment</li></ul>`,
+        teacher:`Thatcher's 1980s programme was the UK's most radical free-market supply-side experiment. Privatisation, union reform, deregulation. Supporters: transformed UK productivity. Critics: destroyed communities, increased inequality, and the benefits took a decade to materialise.`
+      },
+      {
+        tag:'Interventionist supply-side policies',
+        html:`Government <span class="key">actively invests</span> to improve productive capacity:
+<ul><li><span class="key">Education & training</span> — improves human capital → higher productivity → better LRAS</li>
+<li><span class="key">Infrastructure spending</span> — HS2, broadband → lower transport/energy costs → firms more productive</li>
+<li><span class="key">R&D subsidies</span> — encourage innovation → new products, new markets</li>
+<li><span class="key">Industrial policy</span> — support strategic industries (semiconductors, green energy)</li>
+<li><span class="key">Childcare subsidies</span> — increase female labour force participation</li></ul>`,
+        teacher:`There's a tension between free market and interventionist approaches. Free market advocates say let the private sector innovate. Interventionists say market failure means government needs to step in — education has positive externalities, R&D is a public good. Both can coexist.`
+      },
+      {
+        tag:'Evaluation of supply-side policies',
+        html:`<span class="key">Strengths</span>: address root causes of low productivity, achieve growth without inflation (LRAS shifts right), reduce natural rate of unemployment, long-lasting structural improvements, no crowding out.<br><br>
+<span class="key">Weaknesses</span>:
+<ul><li><span class="key">Very long time lags</span> — education = 10-15 years, infrastructure = decades</li>
+<li><span class="key">High opportunity cost</span> — spending on education means less on other things</li>
+<li><span class="key">Free market policies worsen inequality</span> — tax cuts benefit high earners most</li>
+<li><span class="key">Government failure</span> — resources may be misdirected, industrial policy may back losers</li>
+<li><span class="key">Distributional effects</span> — benefits may not reach those who need them most</li></ul>`,
+        teacher:`The time lag argument is the most powerful criticism. You're asking politicians to spend money now on policies whose benefits arrive in 15 years — after several elections. The incentive to invest in long-run supply-side improvements is weak. This is itself a market failure in political economy.`
+      }
+    ],
+    questions:[
+      {q:"What is the goal of supply-side policies?", a:"To increase productive capacity (shift LRAS right), reduce the natural rate of unemployment, improve competitiveness and allow growth without inflation.", kw:['lras','productive','natural rate','competitiveness','inflation']},
+      {q:"Give three free market supply-side policies.", a:"Income/corporation tax cuts, privatisation, deregulation, labour market reforms, welfare reform.", kw:['tax','privatisation','deregulation','labour','welfare']},
+      {q:"Give three interventionist supply-side policies.", a:"Education and training, infrastructure spending, R&D subsidies, industrial policy, childcare subsidies.", kw:['education','infrastructure','research','industrial','childcare']},
+      {q:"Why do supply-side policies have very long time lags?", a:"Education takes 10-15 years to improve human capital. Infrastructure takes decades to plan and build. Benefits accumulate very slowly.", kw:['years','decades','human capital','slowly','long']},
+      {q:"What is the key difference between supply-side policies and supply-side improvements?", a:"Supply-side policies are deliberate government actions. Supply-side improvements can occur independently through private sector innovation and investment — no government required.", kw:['government','private','independent','innovation','deliberate']}
+    ],
+    fitg:[
+      {sentence:"Supply-side policies shift {LRAS} to the right, increasing the {productive capacity} of the economy.", gaps:["LRAS","productive capacity"]},
+      {sentence:"{Privatisation} transfers state-owned firms to the private sector, introducing the {profit} motive.", gaps:["Privatisation","profit"]},
+      {sentence:"The biggest weakness of supply-side policies is their very long {time lags}.", gaps:["time lags"]}
+    ],
+    mcq:[
+      {q:"How do supply-side policies help reconcile the conflict between growth and inflation?", opts:["By reducing AD","By shifting LRAS right, allowing more output at the same price level","By cutting government spending","By raising interest rates"], correct:1, exp:"Supply-side policies shift LRAS right — the economy can produce more output at every price level. Growth occurs without inflationary pressure."},
+      {q:"Which of the following is an INTERVENTIONIST supply-side policy?", opts:["Reducing income tax rates","Privatisation of state firms","Government spending on education and training","Reducing trade union power"], correct:2, exp:"Government spending on education is interventionist — the government directly invests to improve human capital. The others are free-market policies that reduce government involvement."}
+    ]
+  },
+  {
+    id:'financial', name:'Financial Markets & Banks', icon:'💰', section:'Financial Markets',
+    chunks:[
+      {
+        tag:'Functions of money & financial markets',
+        html:`<span class="key">Four functions of money</span>: medium of exchange, store of value, unit of account, standard of deferred payment.<br><br>
+<span class="key">Narrow money (M1)</span>: notes, coins, instant access deposits — liquid.<br>
+<span class="key">Broad money (M4)</span>: all deposits including time deposits — less liquid.<br><br>
+Three types of financial markets:
+<ul><li><span class="key">Money market</span> — short-term lending/borrowing (overnight to 1 year)</li>
+<li><span class="key">Capital market</span> — long-term securities (bonds, shares)</li>
+<li><span class="key">Forex market</span> — currency exchange</li></ul>`,
+        teacher:`The financial system is the economy's circulatory system. It channels savings into investment. When it breaks down — as in 2008 — the whole economy seizes up, just as a body does when circulation stops.`
+      },
+      {
+        tag:'Bonds & interest rates',
+        html:`<span class="key">Bonds</span>: fixed interest debt instruments. Government bonds = gilts. Corporate bonds = issued by firms.<br><br>
+Key terms: <span class="key">coupon</span> = annual interest payment, <span class="key">maturity</span> = when principal is repaid.<br><br>
+<span class="key">Critical relationship: bond prices and interest rates move INVERSELY.</span><br><br>
+<span class="formula">Bond yield = Coupon ÷ Market price × 100</span><br><br>
+<span class="example">£100 bond, £5 coupon. Market interest rates rise → bond less attractive → price falls to £50 → yield = 5/50 × 100 = 10%.</span><br><br>
+Firms raise finance via: issuing shares (equity), issuing bonds (debt), bank loans. Difference: <span class="key">equity</span> = ownership stake, <span class="key">debt</span> = obligation to repay.`,
+        teacher:`The inverse relationship between bond prices and yields is one of the most tested facts in Paper 2. Remember it mechanically: if rates rise, existing low-coupon bonds become unattractive, their price falls until their yield matches market rates.`
+      },
+      {
+        tag:'Commercial vs investment banks & credit creation',
+        html:`<span class="key">Commercial banks</span>: take retail deposits, make loans, run current accounts. Profit from interest rate spread. Objectives: <span class="key">liquidity, profitability, security</span> — these conflict (maximising profit requires more lending, which reduces liquidity).<br><br>
+<span class="key">Investment banks</span>: advise on mergers, underwrite securities, proprietary trading. Many banks do BOTH → increases systemic risk (retail deposits fund risky trading).<br><br>
+<span class="key">Credit creation</span>: banks don't just lend existing deposits — they CREATE new deposits when they make loans. A loan creates a new deposit in the system. This multiplies the money supply.`,
+        teacher:`Credit creation is one of the most misunderstood concepts in economics. Banks aren't just intermediaries passing savings to borrowers. They literally create money when they make loans. That's why when banks stop lending (2008), the money supply shrinks and the economy collapses.`
+      },
+      {
+        tag:'Regulation & systemic risk',
+        html:`UK regulators:
+<ul><li><span class="key">PRA</span> (Prudential Regulation Authority) — ensures banks hold enough capital and liquidity. Under BoE.</li>
+<li><span class="key">FCA</span> (Financial Conduct Authority) — protects consumers, ensures market integrity.</li>
+<li><span class="key">FPC</span> (Financial Policy Committee) — monitors and addresses systemic risk across the whole financial system.</li></ul>
+<span class="key">Systemic risk</span>: failure of one bank spreads to others (contagion) → threatens whole system.<br>
+<span class="key">Moral hazard</span>: banks take excessive risk knowing government will bail them out ("too big to fail").<br>
+<span class="key">Liquidity ratio</span>: reserves/deposits. <span class="key">Capital ratio</span>: capital/risk-weighted assets. Both required minimums post-2008.`,
+        teacher:`Moral hazard is the central problem of banking regulation. If banks know they're too big to fail — and the 2008 bailouts proved they were — they have every incentive to take massive risks. The profits are theirs; the losses are the taxpayer's. That's moral hazard at its most extreme.`
+      }
+    ],
+    questions:[
+      {q:"Name the four functions of money.", a:"Medium of exchange, store of value, unit of account, standard of deferred payment.", kw:['exchange','store','account','deferred']},
+      {q:"Why do bond prices and interest rates move inversely?", a:"When market interest rates rise, existing bonds paying a fixed lower coupon become less attractive. Their prices fall until their yield matches current market rates.", kw:['coupon','attractive','fall','yield','rates']},
+      {q:"What are the three objectives of a commercial bank and why do they conflict?", a:"Liquidity (keep cash available), profitability (lend as much as possible), security (avoid bad debts). Conflict: maximising profit requires more lending, which reduces both liquidity and security.", kw:['liquidity','profitability','security','conflict','lending']},
+      {q:"What is moral hazard in banking and why is it a problem?", a:"Banks take excessive risks because they know governments will bail them out if they fail ('too big to fail'). This safety net encourages reckless behaviour at taxpayers' expense.", kw:['risk','bail','government','reckless','taxpayer','too big']}
+    ],
+    fitg:[
+      {sentence:"Bond prices and interest rates move {inversely} — when rates rise, bond prices {fall}.", gaps:["inversely","fall"]},
+      {sentence:"The three UK financial regulators are the {PRA}, the {FCA}, and the {FPC}.", gaps:["PRA","FCA","FPC"]},
+      {sentence:"{Moral hazard} occurs when banks take excessive risk knowing the government will bail them out.", gaps:["Moral hazard"]}
+    ],
+    mcq:[
+      {q:"A bond has a £10 annual coupon. Its price falls from £100 to £50. What happens to its yield?", opts:["Falls from 10% to 5%","Rises from 10% to 20%","Stays at 10%","Rises from 5% to 10%"], correct:1, exp:"Yield = Coupon ÷ Price × 100 = 10/50 × 100 = 20%. When price halves, yield doubles."},
+      {q:"What is 'systemic risk' in the financial system?", opts:["The risk that inflation will rise","The risk that one bank's failure spreads to others, threatening the whole system","The risk that interest rates will fall","The risk of government default"], correct:1, exp:"Systemic risk = the risk of cascading failure. When Lehman Brothers collapsed in 2008, it triggered a global credit freeze because every bank was uncertain about other banks' exposure."}
+    ]
+  },
+  {
+    id:'trade', name:'Trade & Globalisation', icon:'🌍', section:'International Economy',
+    chunks:[
+      {
+        tag:'Globalisation — causes & consequences',
+        html:`<span class="key">Causes of globalisation</span>: reduction in trade barriers (WTO), technological change (internet, containerisation), financial deregulation, growth of MNCs, improved communications → global supply chains possible.<br><br>
+<span class="key">Benefits for developed countries</span>: cheaper imports, larger export markets, inward FDI, increased competition → efficiency & innovation.<br><br>
+<span class="key">Costs</span>: structural unemployment (manufacturing moves to low-cost countries), increased inequality (skilled gain, unskilled lose), vulnerability to global shocks, loss of sovereignty.<br><br>
+<span class="key">MNCs</span>: bring FDI, jobs, technology to host countries. But: profit repatriation, tax avoidance, exploitation of low wages/weak regulations, dependency.`,
+        teacher:`Globalisation is the defining economic force of the last 50 years. It lifted hundreds of millions out of poverty in China and East Asia. But it also destroyed manufacturing communities in the UK and US Rust Belt — and that political backlash gave us Brexit and Trump.`
+      },
+      {
+        tag:'Comparative advantage',
+        html:`<span class="key">Absolute advantage</span>: produces using fewer resources than another country.<br><br>
+<span class="key">Comparative advantage</span> (David Ricardo): a country should specialise where its <span class="key">opportunity cost is lowest</span>, even if another country has absolute advantage in everything.<br><br>
+<span class="example">Country A: makes 10 cars OR 20 wheat. Country B: makes 6 cars OR 10 wheat. A's opp cost of car = 2 wheat. B's opp cost of car = 1.67 wheat. B has comparative advantage in cars despite being worse at both.</span><br><br>
+Free trade allows both countries to specialise and <span class="key">total world output increases</span>.`,
+        teacher:`Comparative advantage is the most powerful and counterintuitive idea in economics. Even if the UK is better at everything than Bangladesh, it still makes sense for Bangladesh to make clothes and UK to make financial services — because the opportunity costs differ. Both countries are richer through specialisation and trade.`
+      },
+      {
+        tag:'Protectionism & trade policy',
+        html:`<span class="key">Protectionist tools</span>:
+<ul><li><span class="key">Tariffs</span> — tax on imports → raises price → reduces quantity imported → domestic firms protected</li>
+<li><span class="key">Quotas</span> — legal limit on quantity of imports</li>
+<li><span class="key">Export subsidies</span> — government pays domestic firms to export → unfair advantage</li>
+<li><span class="key">Non-tariff barriers</span> — health/safety regulations used as barriers</li></ul>
+<span class="key">Justifications</span>: infant industry (temporary protection until scale achieved), national security, prevent dumping, protect employment, correct BoP deficit.<br><br>
+<span class="key">Counter-argument</span>: invites retaliation, raises prices for consumers, reduces efficiency and innovation.`,
+        teacher:`The steel tariffs Trump introduced in 2018 protected a few thousand steel workers but raised costs for every US manufacturer using steel — cars, construction, appliances. The consumer losses vastly exceeded the producer gains. That's the typical story of protectionism.`
+      },
+      {
+        tag:'WTO, customs unions & Single Market',
+        html:`<span class="key">WTO</span>: promotes free trade, resolves disputes, reduces barriers. Most Favoured Nation principle — can't discriminate between member states.<br><br>
+<span class="key">Customs union</span>: free trade between members + common external tariff on non-members. E.g. EU customs union. Trade creation (cheaper within-union trade) but trade diversion (cheaper non-member trade diverted away).<br><br>
+<span class="key">Single European Market (SEM)</span>: goes beyond customs union — also free movement of labour, capital, services + harmonised regulations → removes non-tariff barriers too.<br><br>
+Brexit: UK left SEM and customs union → tariff-free but with new non-tariff barriers (customs checks, regulatory divergence) → significant trade costs.`,
+        teacher:`The difference between a customs union and a single market is crucial for understanding Brexit. The EU's single market removes not just tariffs but regulatory barriers too. That's far deeper integration — and why leaving it was so disruptive for UK-EU trade.`
+      }
+    ],
+    questions:[
+      {q:"What is comparative advantage and why does it justify free trade?", a:"A country should specialise where its opportunity cost is lowest — even if absolutely better at everything. Both countries gain through specialisation — total world output increases.", kw:['opportunity cost','lowest','specialise','total','output','gain']},
+      {q:"Name three forms of protectionism.", a:"Tariffs (tax on imports), quotas (quantity limits), export subsidies, non-tariff barriers (regulations).", kw:['tariff','quota','subsidy','regulation']},
+      {q:"What is the infant industry argument for protectionism?", a:"New industries need temporary protection to grow and achieve economies of scale before they can compete internationally. Once mature, protection should be removed.", kw:['new','temporary','economies','scale','compete','mature']},
+      {q:"What is the difference between a customs union and the Single Market?", a:"Customs union: free trade between members + common external tariff. Single Market: also includes free movement of labour and capital, and removes non-tariff barriers through regulatory harmonisation.", kw:['labour','capital','non-tariff','regulatory','harmonisation']}
+    ],
+    fitg:[
+      {sentence:"Comparative advantage says a country should specialise where its {opportunity cost} is lowest.", gaps:["opportunity cost"]},
+      {sentence:"A {tariff} is a tax on imports, while a {quota} is a legal limit on the quantity of imports.", gaps:["tariff","quota"]},
+      {sentence:"The {WTO} promotes free trade and resolves trade disputes between member countries.", gaps:["WTO"]}
+    ],
+    mcq:[
+      {q:"Country A can produce 10 units of cars OR 20 units of wheat. Country B can produce 6 cars OR 10 wheat. Which country has comparative advantage in wheat?", opts:["Country A (opportunity cost = 0.5 cars)","Country B (opportunity cost = 0.6 cars)","Neither — they are equal","Country A (absolute advantage)"], correct:0, exp:"Country A's opportunity cost of wheat = 0.5 cars (10 cars/20 wheat). Country B's = 0.6 cars (6/10). Country A gives up fewer cars per unit of wheat → lower opportunity cost → comparative advantage in wheat."},
+      {q:"The main argument against protectionism is:", opts:["It reduces domestic employment","It invites retaliation and raises prices for consumers, reducing overall welfare","It always reduces economic growth","It causes exchange rate appreciation"], correct:1, exp:"Protectionism protects some producers but harms consumers (higher prices), invites retaliation from trading partners, and reduces efficiency. The overall welfare cost usually exceeds the benefit to protected industries."}
+    ]
+  },
+  {
+    id:'exchange-rates', name:'Exchange Rates', icon:'💱', section:'International Economy',
+    chunks:[
+      {
+        tag:'Floating rates & determinants',
+        html:`In a <span class="key">freely floating system</span>, the exchange rate is determined by supply and demand in the forex market.<br><br>
+<span class="key">£ appreciates</span> (demand for £ rises) when: higher UK interest rates attract hot money inflows, strong UK exports increase demand for £, FDI inflows, speculation that £ will rise.<br><br>
+<span class="key">£ depreciates</span> (supply of £ rises) when: lower UK interest rates → capital outflows, high UK inflation → exports uncompetitive → less demand for £, high imports → more £ sold to buy foreign currency.<br><br>
+UK has a floating exchange rate since 1992 (left ERM).`,
+        teacher:`The pound is like any other good — its price (the exchange rate) is determined by supply and demand. If people want British exports or want to invest in the UK, they need pounds → demand rises → pound appreciates. If UK interest rates are low relative to other countries, money flows out → pound depreciates.`
+      },
+      {
+        tag:'Effects of appreciation & depreciation',
+        html:`<span class="key">Depreciation</span>: £ falls → exports cheaper for foreigners → X rises. Imports more expensive → M falls. (X-M) rises → AD rises. But: <span class="key">imported inflation</span> — higher import costs → SRAS shifts left → cost-push inflation.<br><br>
+<span class="key">Appreciation</span>: £ rises → exports more expensive → X falls. Imports cheaper → M rises. (X-M) falls → AD falls. But: reduces imported inflation.<br><br>
+<span class="key">Net effect on current account depends on the Marshall-Lerner condition.</span>`,
+        teacher:`Depreciation is a double-edged sword. It boosts exports and hurts imports — good for the current account. But it also raises import prices — bad for inflation. The 15% post-Brexit depreciation in 2016 illustrates this perfectly: exports got a boost, but inflation rose.`
+      },
+      {
+        tag:'Marshall-Lerner condition & J-curve',
+        html:`<span class="key">Marshall-Lerner condition</span>: a depreciation will only IMPROVE the current account if the sum of the price elasticities of demand for exports and imports exceeds 1.<br><br>
+<span class="formula">PED(X) + PED(M) > 1</span><br><br>
+If PED(X) + PED(M) < 1 → depreciation WORSENS the current account (volumes don't respond enough to compensate for worse prices).<br><br>
+<span class="key">J-curve effect</span>: in the SHORT RUN, depreciation worsens the current account because:
+<ul><li>Existing contracts are already fixed in foreign currency</li>
+<li>Import/export volumes take time to adjust</li></ul>
+Over time, volumes adjust → current account improves → J shape when plotted over time.`,
+        teacher:`The J-curve is brilliant because it explains why depreciation doesn't immediately fix a current account deficit. In the short run, the UK still buys the same amount of German cars — now at a higher price in pounds. The deficit gets worse before it gets better. That's the J.`
+      },
+      {
+        tag:'Fixed vs floating & currency unions',
+        html:`<span class="key">Floating advantages</span>: automatic BoP adjustment (depreciation corrects deficit), monetary policy independence, no need for large reserves, absorbs shocks.<br><br>
+<span class="key">Fixed advantages</span>: certainty for trade/investment (lower transaction costs), disciplines inflation, reduces speculative attacks (if credible).<br><br>
+<span class="key">Currency union</span> (e.g. eurozone): maximum fixing — eliminates transaction costs entirely. But: <span class="key">loses monetary policy independence</span> (cannot set own interest rates), loses exchange rate flexibility as adjustment mechanism.<br><br>
+<span class="example">Greece 2010: trapped in eurozone with overvalued exchange rate, unable to depreciate. Forced into devastating internal devaluation (wage cuts) instead.</span>`,
+        teacher:`Greece is the most powerful argument against currency unions for countries with very different economic structures. When Germany and Greece have the same interest rate and exchange rate but completely different economic needs, one of them will always be wrong. In 2010, it was catastrophic for Greece.`
+      }
+    ],
+    questions:[
+      {q:"Name three factors that cause the pound to appreciate.", a:"Higher UK interest rates attracting hot money inflows, strong UK export demand, FDI inflows into the UK, positive speculation about UK economic performance.", kw:['interest','hot money','exports','fdi','speculation']},
+      {q:"How does depreciation cause imported inflation?", a:"Weaker pound makes imports more expensive in pound terms → raises production costs for firms using imported inputs → SRAS shifts left → cost-push inflation.", kw:['imports','expensive','costs','sras','cost-push']},
+      {q:"State the Marshall-Lerner condition.", a:"A depreciation only improves the current account if the sum of the price elasticity of demand for exports and imports is greater than 1 (PED(X) + PED(M) > 1).", kw:['elasticity','exports','imports','greater','1','sum','ped']},
+      {q:"Explain the J-curve effect.", a:"In the short run, depreciation worsens the current account because existing contracts are fixed and import/export volumes don't adjust immediately. Over time volumes respond and the current account improves, tracing a J shape.", kw:['short','contracts','fixed','volume','improve','j shape']},
+      {q:"Why does joining a currency union mean losing monetary policy independence?", a:"All members share one currency and one central bank interest rate. Individual countries cannot adjust interest rates or exchange rates to suit their own economic conditions.", kw:['single','interest rate','adjust','individual','conditions']}
+    ],
+    fitg:[
+      {sentence:"A depreciation of the pound makes exports {cheaper} and imports more {expensive}.", gaps:["cheaper","expensive"]},
+      {sentence:"The Marshall-Lerner condition states that depreciation improves the current account if PED(X) + PED(M) {>} {1}.", gaps:[">","1"]},
+      {sentence:"The {J-curve} effect shows that depreciation worsens the current account in the short run before improving it.", gaps:["J-curve"]}
+    ],
+    mcq:[
+      {q:"The pound depreciates. In the short run, what is most likely to happen to the UK current account?", opts:["It immediately improves significantly","It worsens before improving (J-curve effect)","It remains unchanged","It permanently worsens"], correct:1, exp:"J-curve effect: in the short run, existing trade contracts are fixed and volumes don't adjust. The same quantity of imports now costs more in pounds, worsening the deficit. Over time, volumes adjust and the current account improves."},
+      {q:"The Marshall-Lerner condition states that depreciation will improve the current account if:", opts:["Both export and import prices fall","The sum of PED for exports and imports exceeds 1","The exchange rate falls by more than 10%","Exports exceed imports in value"], correct:1, exp:"PED(X) + PED(M) > 1 means demand for exports and imports is sufficiently elastic that volume changes more than offset the price effect of depreciation, improving the current account."}
+    ]
+  },
+  {
+    id:'development', name:'Economic Development', icon:'🌱', section:'International Economy',
+    chunks:[
+      {
+        tag:'Growth vs development & measuring development',
+        html:`<span class="key">Economic growth</span>: increase in real GDP — a narrow, quantitative measure.<br><br>
+<span class="key">Economic development</span>: broader, qualitative improvement in human welfare — includes poverty reduction, improved health & education, greater equality, political freedom, environmental sustainability.<br><br>
+Growth is <span class="key">necessary but not sufficient</span> for development — Saudi Arabia has high GDP but low gender equality development.<br><br>
+<span class="key">HDI</span> (Human Development Index) — composite measure:
+<ul><li>GDP per capita (PPP) — material living standards</li>
+<li>Life expectancy — health</li>
+<li>Education — mean years of schooling + expected years</li></ul>
+Better than GDP alone — but still ignores inequality, environment, political freedom.`,
+        teacher:`The HDI was revolutionary when introduced by the UN in 1990. It said to the world: stop measuring success by GDP alone. A country where people live short, uneducated lives in good health isn't developed, regardless of its GDP. But even the HDI has limits — it ignores how equally that health and education is distributed.`
+      },
+      {
+        tag:'Barriers to development',
+        html:`<ul><li><span class="key">Poverty trap</span>: too poor to save → no investment → no growth → remain poor. Vicious cycle.</li>
+<li><span class="key">Poor infrastructure</span>: high transport costs, unreliable electricity → firms uncompetitive</li>
+<li><span class="key">Lack of human capital</span>: low education & health → low productivity</li>
+<li><span class="key">Corruption & weak institutions</span>: poor property rights, rule of law → discourages investment</li>
+<li><span class="key">Primary commodity dependence</span>: volatile prices, low value added, terms of trade deterioration</li>
+<li><span class="key">Capital flight</span>: wealthy individuals move savings abroad → less domestic investment</li>
+<li><span class="key">Debt burden</span>: debt repayments crowd out development spending</li></ul>`,
+        teacher:`The poverty trap is the cruelest barrier. To escape poverty you need investment. Investment requires savings. Savings require income above subsistence. But if you're in poverty, you spend everything just to survive. How do you break out? This is the fundamental challenge of development economics.`
+      },
+      {
+        tag:'Strategies for development',
+        html:`<span class="key">Market-based strategies</span>: free trade (export-led growth), attract FDI, privatisation, microfinance (small loans to entrepreneurs), property rights reform.<br><br>
+<span class="key">Interventionist strategies</span>: government investment in education & health, infrastructure, industrial policy (protect infant industries), land reform, capital controls to prevent flight.<br><br>
+<span class="key">Aid vs trade debate</span>:
+<ul><li><span class="key">Aid</span>: immediate relief, fills savings gap, but creates dependency, can undermine local industry, subject to corruption</li>
+<li><span class="key">Trade</span>: promotes sustainable long-run growth, but requires competitive industries and market access — LDCs often face tariffs on their best exports</li></ul>`,
+        teacher:`The aid vs trade debate is one of the most passionate in development economics. Jeffrey Sachs (pro-aid): extreme poverty requires immediate intervention. Dambisa Moyo (anti-aid): aid creates dependency and kills entrepreneurship. The evidence suggests the answer depends heavily on the type of aid and how it's delivered.`
+      }
+    ],
+    questions:[
+      {q:"What is the difference between economic growth and economic development?", a:"Growth = increase in real GDP (narrow, quantitative). Development = broader improvement in human welfare including poverty reduction, health, education, equality and sustainability.", kw:['health','education','poverty','equality','sustainability','narrow']},
+      {q:"What three components make up the HDI?", a:"GDP per capita (PPP), life expectancy, and education (mean and expected years of schooling).", kw:['gdp','life expectancy','education','schooling','ppp']},
+      {q:"Give three barriers to economic development.", a:"Poverty trap, poor infrastructure, lack of human capital, corruption and weak institutions, primary commodity dependence, capital flight, debt burden.", kw:['poverty','infrastructure','human capital','corruption','debt']},
+      {q:"What is the aid vs trade debate?", a:"Aid provides immediate relief but can create dependency and undermine local industry. Trade promotes sustainable long-run growth but requires developing countries to have competitive industries and market access.", kw:['dependency','sustainable','competitive','access','relief','long-run']}
+    ],
+    fitg:[
+      {sentence:"The HDI measures {GDP} per capita (PPP), {life expectancy}, and {education}.", gaps:["GDP","life expectancy","education"]},
+      {sentence:"The {poverty trap} occurs when countries are too poor to save, so cannot invest, so remain poor.", gaps:["poverty trap"]},
+      {sentence:"Trade promotes {sustainable} long-run growth, while aid provides immediate {relief} but risks creating {dependency}.", gaps:["sustainable","relief","dependency"]}
+    ],
+    mcq:[
+      {q:"Why is GDP per capita alone an insufficient measure of development?", opts:["GDP cannot be measured accurately","It ignores income distribution, health, education and quality of life","It only measures goods not services","It does not account for population size"], correct:1, exp:"GDP per capita tells you average income but not how it's distributed, nor about health, education or quality of life. A country could have high GDP per capita with terrible inequality and poor public services."},
+      {q:"What is the 'poverty trap' in development economics?", opts:["Rich countries deliberately keeping poor countries poor","The inability to escape poverty because poverty itself prevents the saving and investment needed for growth","High inflation keeping real incomes low","Government corruption stealing development funds"], correct:1, exp:"The poverty trap is a vicious cycle: poverty → no savings → no investment → no growth → continued poverty. Breaking this cycle is the central challenge of development policy."}
+    ]
+  }
+];
+
+// ── STATE ──
+const SUPABASE_URL = 'https://lqyublwjpnfxcopnzkvi.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxxeXVibHdqcG5meGNvcG56a3ZpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3ODkwOTUsImV4cCI6MjA5NDM2NTA5NX0.YUUhM2uHldh7xus6KVFOIMRgXmUm919tfAqojt3e3LE';
+const USER_ID = 'main_user';
+let S = { scores:{}, streak:0 };
+
+async function loadProgress(){
+  try {
+    const res = await fetch(SUPABASE_URL+'/rest/v1/revision_progress?id=eq.'+USER_ID+'&select=*', {
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer '+SUPABASE_KEY }
+    });
+    const data = await res.json();
+    if(data && data.length > 0){ S.scores = data[0].scores||{}; S.streak = data[0].streak||0; }
+    else { try{ const l=localStorage.getItem('macro_v3'); if(l){const p=JSON.parse(l);S.scores=p.scores||{};S.streak=p.streak||0;} }catch(e2){} }
+  } catch(e){
+    try{ const l=localStorage.getItem('macro_v3'); if(l){const p=JSON.parse(l);S.scores=p.scores||{};S.streak=p.streak||0;} }catch(e2){}
+  }
+}
+
+async function save(){
+  try{ localStorage.setItem('macro_v3',JSON.stringify(S)); }catch(e){}
+  try{
+    await fetch(SUPABASE_URL+'/rest/v1/revision_progress', {
+      method:'POST',
+      headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},
+      body:JSON.stringify({id:USER_ID,scores:S.scores,streak:S.streak,updated_at:new Date().toISOString()})
+    });
+  }catch(e){}
+}
+
+// ── SESSION ──
+let cur = { topic:null, mode:'slides', slideIdx:0, qIdx:0, fcIdx:0, fcResults:[], qResults:[], wrongList:[], fitgIdx:0, mcqIdx:0 };
+
+// ── INIT ──
+window.onload=async ()=>{
+  document.getElementById('mot').textContent=QUOTES[Math.floor(Math.random()*QUOTES.length)];
+  await loadProgress();
+  renderHome();
+  setTimeout(()=>{ document.getElementById('loading-screen').style.opacity='0'; setTimeout(()=>document.getElementById('loading-screen').style.display='none',500); },2200);
+};
+
+// ── HOME ──
+let hFilter='all';
+function setFilter(f,btn){ hFilter=f; document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderTopics(); }
+
+function renderHome(){ updateStats(); renderTopics(); }
+
+function updateStats(){
+  const ids=TOPICS.map(t=>t.id);
+  const done=ids.filter(id=>(S.scores[id]?.pct||0)>=70).length;
+  const weak=ids.filter(id=>S.scores[id]&&(S.scores[id].pct||0)<70).length;
+  const all=ids.map(id=>S.scores[id]?.pct).filter(p=>p!=null);
+  const avg=all.length?Math.round(all.reduce((a,b)=>a+b,0)/all.length):null;
+  document.getElementById('s-done').textContent=done;
+  document.getElementById('s-streak').textContent=S.streak||0;
+  document.getElementById('s-avg').textContent=avg!=null?avg+'%':'—';
+  document.getElementById('s-weak').textContent=weak;
+  const pct=Math.round((done/TOPICS.length)*100);
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-fill').style.width=pct+'%';
+}
+
+function renderTopics(){
+  const c=document.getElementById('topic-container'); c.innerHTML='';
+  const secs={};
+  TOPICS.forEach(t=>{ if(!secs[t.section])secs[t.section]=[]; secs[t.section].push(t); });
+  Object.entries(secs).forEach(([sec,tops])=>{
+    const filtered=tops.filter(t=>{ const sc=S.scores[t.id]; if(hFilter==='done')return sc&&sc.pct>=70; if(hFilter==='weak')return sc&&sc.pct<70; return true; });
+    if(!filtered.length)return;
+    const sl=document.createElement('div'); sl.className='sec-lbl'; sl.textContent=sec; c.appendChild(sl);
+    filtered.forEach(t=>{
+      const sc=S.scores[t.id]; const done=sc&&sc.pct>=70; const weak=sc&&sc.pct<70;
+      const card=document.createElement('div'); card.className='tc'+(done?' done':weak?' weak':'');
+      card.innerHTML=`<div class="tc-icon">${t.icon}</div><div class="tc-info"><div class="tc-name">${t.name}</div><div class="tc-meta">${t.chunks.length} slides · ${t.questions.length} questions · ${(t.fitg||[]).length} gaps · ${(t.mcq||[]).length} MCQ</div></div><div class="tc-right">${sc?`<div class="tc-pct ${sc.pct>=70?'good':'bad'}">${sc.pct}%</div>`:''}` +
+        `<div class="tc-badge ${done?'b-done':weak?'b-weak':'b-new'}">${done?'✓ done':weak?'⚠ retry':'new'}</div></div>`;
+      card.onclick=()=>openTopic(t.id); c.appendChild(card);
+    });
+  });
+}
+
+// ── TOPIC ──
+function openTopic(id){
+  cur.topic=TOPICS.find(t=>t.id===id);
+  cur.slideIdx=0; cur.qIdx=0; cur.fcIdx=0; cur.fcResults=[]; cur.qResults=[]; cur.wrongList=[]; cur.fitgIdx=0; cur.mcqIdx=0;
+  document.getElementById('t-title').textContent=cur.topic.name;
+  document.getElementById('t-meta').textContent=cur.topic.icon;
+  showScreen('topic');
+  setMode('slides');
+}
+
+function setMode(m){
+  cur.mode=m;
+  document.querySelectorAll('.mode-card').forEach(c=>c.classList.remove('active'));
+  const mEl=document.getElementById('mode-'+m); if(mEl) mEl.classList.add('active');
+  renderModeContent();
+}
+
+function renderModeContent(){
+  const c=document.getElementById('mode-content'); c.innerHTML='';
+  if(cur.mode==='slides') renderSlides(c);
+  else if(cur.mode==='flash') renderFlashcard(c);
+  else if(cur.mode==='quiz') renderQuiz(c);
+  else if(cur.mode==='mcq') renderMCQ(c);
+  else if(cur.mode==='fitg') renderFITG(c);
+}
+
+// ── SLIDES ──
+function renderSlides(c){
+  const chunks=cur.topic.chunks; const total=chunks.length;
+  // Nav pips
+  const nav=document.createElement('div'); nav.className='slides-nav';
+  chunks.forEach((_,i)=>{ const p=document.createElement('div'); p.className='snav-pip'+(i<cur.slideIdx?' done':i===cur.slideIdx?' active':''); p.onclick=()=>{ cur.slideIdx=i; renderModeContent(); }; nav.appendChild(p); });
+  c.appendChild(nav);
+
+  const chunk=chunks[cur.slideIdx];
+  const card=document.createElement('div'); card.className='slide-card';
+  card.innerHTML=`<div class="slide-tag">${chunk.tag}</div><div class="slide-content">${chunk.html}</div>`;
+
+  if(chunk.teacher){
+    const tb=document.createElement('div'); tb.className='teacher-box';
+    tb.innerHTML=`<div class="teacher-avatar">👨‍🏫</div><div class="teacher-text">${chunk.teacher}</div>`;
+    card.appendChild(tb);
+  }
+
+  // Voice button
+  const vb=document.createElement('button'); vb.className='voice-btn'; vb.innerHTML='🔊 Read aloud'; vb.id='voice-btn';
+  vb.onclick=()=>readAloud(chunk, vb);
+  card.appendChild(vb);
+  c.appendChild(card);
+
+  // Actions
+  const acts=document.createElement('div'); acts.className='act-row';
+  const prev=document.createElement('button'); prev.className='btn btn-ghost'; prev.textContent='← Prev'; prev.style.display=cur.slideIdx===0?'none':'block';
+  prev.onclick=()=>{ cur.slideIdx--; renderModeContent(); };
+
+  const next=document.createElement('button'); next.className='btn '+(cur.slideIdx===total-1?'btn-gold':'btn-primary'); next.style.flex='1';
+  next.textContent=cur.slideIdx===total-1?'✍️ Take the quiz →':'Got it →';
+  next.onclick=()=>{ if(cur.slideIdx<total-1){ cur.slideIdx++; renderModeContent(); } else { cur.qIdx=0; cur.qResults=[]; cur.wrongList=[]; setMode('quiz'); } };
+
+  acts.appendChild(prev); acts.appendChild(next); c.appendChild(acts);
+}
+
+// ── VOICE ──
+let currentUtterance=null;
+function readAloud(chunk, btn){
+  if(window.speechSynthesis.speaking){ window.speechSynthesis.cancel(); btn.innerHTML='🔊 Read aloud'; btn.classList.remove('speaking'); currentUtterance=null; return; }
+  const text=[chunk.tag+'. ', stripHTML(chunk.html), chunk.teacher?'Teacher note: '+chunk.teacher:''].join(' ').replace(/\s+/g,' ');
+  const u=new SpeechSynthesisUtterance(text);
+  u.rate=0.92; u.pitch=1.0; u.volume=1;
+  const voices=window.speechSynthesis.getVoices();
+  const preferred=voices.find(v=>v.name.includes('Daniel')||v.name.includes('Google UK')||v.name.includes('British')||v.name.includes('Male'));
+  if(preferred) u.voice=preferred;
+  u.onstart=()=>{ btn.innerHTML='⏹ Stop reading'; btn.classList.add('speaking'); };
+  u.onend=()=>{ btn.innerHTML='🔊 Read aloud'; btn.classList.remove('speaking'); };
+  window.speechSynthesis.speak(u);
+  currentUtterance=u;
+}
+
+function stripHTML(html){ const d=document.createElement('div'); d.innerHTML=html; return d.textContent||d.innerText||''; }
+
+// ── FLASHCARD ──
+function renderFlashcard(c){
+  const qs=cur.topic.questions; const total=qs.length;
+  const ctr=document.createElement('div'); ctr.className='fc-counter';
+  ctr.textContent=`Card ${cur.fcIdx+1} of ${total} · ${cur.fcResults.filter(r=>r).length} known`;
+  c.appendChild(ctr);
+
+  const q=qs[cur.fcIdx];
+  const wrap=document.createElement('div'); wrap.className='flashcard-wrap';
+  const card=document.createElement('div'); card.className='flashcard'; card.id='fc-card';
+  card.innerHTML=`<div class="fc-face front"><div class="fc-front-label">Question</div><div class="fc-question">${q.q}</div><div class="fc-tap">Tap to reveal answer</div></div>`+
+    `<div class="fc-face back"><div class="fc-back-label">Answer</div><div class="fc-answer">${q.a}</div></div>`;
+  card.onclick=()=>card.classList.toggle('flipped');
+  wrap.appendChild(card); c.appendChild(wrap);
+
+  const acts=document.createElement('div'); acts.className='fc-actions';
+  const no=document.createElement('button'); no.className='fc-no'; no.textContent='✗ Didn\'t know';
+  no.onclick=()=>{ cur.fcResults[cur.fcIdx]=false; advanceFC(); };
+  const yes=document.createElement('button'); yes.className='fc-yes'; yes.textContent='✓ Got it';
+  yes.onclick=()=>{ cur.fcResults[cur.fcIdx]=true; advanceFC(); };
+  acts.appendChild(no); acts.appendChild(yes); c.appendChild(acts);
+}
+
+function advanceFC(){
+  const total=cur.topic.questions.length;
+  if(cur.fcIdx<total-1){ cur.fcIdx++; renderModeContent(); }
+  else {
+    const known=cur.fcResults.filter(r=>r).length;
+    const pct=Math.round((known/total)*100);
+    showResults(pct, cur.fcResults.map((r,i)=>r?null:{q:cur.topic.questions[i].q, a:cur.topic.questions[i].a}).filter(Boolean));
+  }
+}
+
+// ── WRITTEN QUIZ ──
+let quizPhase='answering';
+
+function renderQuiz(c){
+  if(quizPhase !== 'reviewing') quizPhase='answering';
+  const qs=cur.topic.questions; const total=qs.length;
+
+  const sbar=document.createElement('div'); sbar.className='streak-row';
+  qs.forEach((_,i)=>{
+    const p=document.createElement('div'); p.className='streak-pip'+(i<cur.qResults.length?(cur.qResults[i]>=0.65?' hit':' miss'):''); sbar.appendChild(p);
+  });
+  const slbl=document.createElement('div'); slbl.className='streak-label'; slbl.textContent=`Streak: ${S.streak}🔥`; sbar.appendChild(slbl);
+  c.appendChild(sbar);
+
+  const q=qs[cur.qIdx];
+  const qcard=document.createElement('div'); qcard.className='qcard';
+  qcard.innerHTML=`<div class="qmeta">Question ${cur.qIdx+1} of ${total} · ${cur.topic.name}</div><div class="qtext">${q.q}</div>`;
+  const inp=document.createElement('textarea'); inp.className='ans-input'; inp.id='quiz-ans'; inp.placeholder='Type your answer from memory — no looking back...';
+  qcard.appendChild(inp);
+
+  const hrow=document.createElement('div'); hrow.className='hint-row';
+  const hbtn=document.createElement('button'); hbtn.className='hint-btn'; hbtn.textContent='💡 Hint'; hbtn.onclick=()=>{ hbtn.textContent='💡 Think about: '+q.kw.slice(0,2).join(', ')+'...'; };
+  hrow.appendChild(hbtn); qcard.appendChild(hrow);
+  c.appendChild(qcard);
+
+  const fb=document.createElement('div'); fb.className='fb'; fb.id='quiz-fb'; c.appendChild(fb);
+
+  const acts=document.createElement('div'); acts.className='act-row';
+  const btn=document.createElement('button'); btn.className='btn btn-primary'; btn.id='quiz-cta'; btn.textContent='Check answer';
+  btn.style.flex='1';
+  btn.onclick=()=>{ if(quizPhase==='answering') doCheckAnswer(q, inp, fb, btn, sbar); else advanceQuiz(total); };
+  acts.appendChild(btn); c.appendChild(acts);
+
+  setTimeout(()=>{ const el=document.getElementById('quiz-ans'); if(el) el.focus(); },100);
+}
+
+function doCheckAnswer(q, inp, fb, btn, sbar){
+  const ans=(inp.value||'').toLowerCase().trim();
+  if(!ans){ showToast('Write your answer first!'); return; }
+  const matched=q.kw.filter(k=>ans.includes(k.toLowerCase()));
+  const score=matched.length/q.kw.length;
+  let grade,icon,lbl;
+  if(score>=0.65){grade='correct';icon='✅';lbl='Correct';}
+  else if(score>=0.3){grade='partial';icon='⚠️';lbl='Partially correct';}
+  else{grade='incorrect';icon='❌';lbl='Needs more work';}
+
+  cur.qResults[cur.qIdx]=score;
+  if(grade==='correct'){ S.streak=(S.streak||0)+1; } else { S.streak=0; }
+  if(grade!=='correct') cur.wrongList.push({q:q.q,a:q.a});
+  save();
+
+  // Update pip
+  const pips=sbar.querySelectorAll('.streak-pip');
+  if(pips[cur.qIdx]) pips[cur.qIdx].className='streak-pip'+(grade==='correct'?' hit':' miss');
+  sbar.querySelector('.streak-label').textContent=`Streak: ${S.streak}🔥`;
+
+  inp.className='ans-input '+(grade==='correct'?'correct-border':grade==='partial'?'partial-border':'wrong-border');
+
+  // Build feedback
+  fb.className='fb show '+grade;
+  const chips=q.kw.map(k=>`<span class="kchip ${ans.includes(k.toLowerCase())?'hit':'miss'}">${k}</span>`).join('');
+  fb.innerHTML=`<div class="fb-head"><span class="fb-icon">${icon}</span><span class="fb-lbl">${lbl}${S.streak>2?' · 🔥 '+S.streak+' streak':''}</span><span class="fb-score">${Math.round(score*100)}%</span></div>`+
+    `<div class="fb-ans-lbl">Model answer</div><div class="fb-ans-text">${q.a}</div><div class="kw-chips"><span style="font-size:11px;color:var(--muted);margin-right:4px">Key terms:</span>${chips}</div>`+
+    `<button class="override-btn" onclick="overrideCorrect(${cur.qIdx})">Mark as correct (AI got it wrong)</button>`;
+
+  btn.textContent=cur.qIdx<cur.topic.questions.length-1?'Next question →':'See results →';
+  btn.className='btn btn-'+(grade==='correct'?'primary':'primary');
+  quizPhase='reviewing';
+}
+
+function overrideCorrect(idx){
+  cur.qResults[idx]=1;
+  cur.wrongList=cur.wrongList.filter(w=>w.q!==cur.topic.questions[idx].q);
+  S.streak=(S.streak||0)+1; save();
+  const fb=document.getElementById('quiz-fb');
+  if(fb){ fb.className='fb show correct'; fb.innerHTML=`<div class="fb-head"><span class="fb-icon">✅</span><span class="fb-lbl">Marked correct</span></div><div class="fb-ans-text">Great — you know this one. Keep going.</div>`; }
+  showToast('Marked as correct ✓');
+}
+
+function advanceQuiz(total){
+  quizPhase='answering';
+  if(cur.qIdx < total-1){ cur.qIdx++; renderModeContent(); }
+  else { finaliseQuiz(); }
+}
+
+function finaliseQuiz(){
+  const total=cur.qResults.length||cur.topic.questions.length;
+  const correct=cur.qResults.filter(s=>s>=0.65).length;
+  const pct=Math.round((correct/total)*100);
+  if(!S.scores[cur.topic.id]||pct>(S.scores[cur.topic.id].pct||0)){ S.scores[cur.topic.id]={pct,correct,total}; save(); }
+  showResults(pct, cur.wrongList);
+}
+
+// ── MCQ ──
+function renderMCQ(c){
+  const qs=cur.topic.mcq||[]; const total=qs.length;
+  if(!total){ c.innerHTML='<div style="text-align:center;color:var(--muted);padding:40px">No MCQ questions for this topic yet.</div>'; return; }
+  const q=qs[cur.mcqIdx];
+  const card=document.createElement('div'); card.className='mcq-card';
+  const letters=['A','B','C','D'];
+  const expId='mcq-exp-data-'+cur.mcqIdx;
+  card.innerHTML=`<div class="qmeta">MCQ ${cur.mcqIdx+1} of ${total}</div><div class="mcq-q">${q.q}</div>`+
+    `<div class="mcq-options">${q.opts.map((o,i)=>`<button class="mcq-opt" id="mcq-opt-${i}" onclick="selectMCQ(${i},${q.correct},'${expId}')">`+
+    `<span class="mcq-opt-letter">${letters[i]}</span>${o}</button>`).join('')}</div>`+
+    `<div class="mcq-exp" id="mcq-exp"></div><div id="${expId}" style="display:none">${q.exp}</div>`;
+  c.appendChild(card);
+
+  const acts=document.createElement('div'); acts.className='act-row';
+  const nxt=document.createElement('button'); nxt.className='btn btn-ghost'; nxt.id='mcq-nxt'; nxt.textContent=cur.mcqIdx<total-1?'Next →':'Finish'; nxt.style.display='none'; nxt.style.flex='1';
+  nxt.onclick=()=>{ if(cur.mcqIdx<total-1){ cur.mcqIdx++; renderModeContent(); } else { showToast('MCQ section complete! 🎯'); cur.mcqIdx=0; renderHome(); goHome(); } };
+  acts.appendChild(nxt); c.appendChild(acts);
+}
+
+function selectMCQ(chosen, correct, expId){
+  document.querySelectorAll('.mcq-opt').forEach(o=>o.classList.add('disabled'));
+  document.getElementById('mcq-opt-'+chosen).classList.add(chosen===correct?'selected-correct':'selected-wrong');
+  if(chosen!==correct) document.getElementById('mcq-opt-'+correct).classList.add('reveal-correct');
+  const exp=document.getElementById('mcq-exp');
+  const expSrc=document.getElementById(expId);
+  exp.textContent=expSrc?expSrc.textContent:''; exp.classList.add('show');
+  const nxt=document.getElementById('mcq-nxt'); if(nxt) nxt.style.display='block';
+  if(chosen===correct){ S.streak=(S.streak||0)+1; save(); showToast('✅ Correct! Streak: '+S.streak+'🔥'); }
+  else { S.streak=0; save(); }
+}
+
+// ── FILL IN THE GAPS ──
+function renderFITG(c){
+  const fitgs=cur.topic.fitg||[]; const total=fitgs.length;
+  if(!total){ c.innerHTML='<div style="text-align:center;color:var(--muted);padding:40px">No fill-in-the-gap exercises for this topic yet.</div>'; return; }
+  const item=fitgs[cur.fitgIdx];
+  const card=document.createElement('div'); card.className='fitg-card';
+  card.innerHTML=`<div class="qmeta">Fill in the gaps ${cur.fitgIdx+1} of ${total}</div>`;
+
+  let html=item.sentence; let gapIdx=0;
+  html=html.replace(/\{[^}]+\}/g,()=>`<input class="gap-input" id="gap-${gapIdx++}" style="width:${Math.max(80,item.gaps[gapIdx-1]?.length*12||80)}px">`);
+  const sent=document.createElement('div'); sent.className='fitg-sentence'; sent.innerHTML=html;
+  card.appendChild(sent); c.appendChild(card);
+
+  const acts=document.createElement('div'); acts.className='act-row';
+  const chk=document.createElement('button'); chk.className='btn btn-primary'; chk.style.flex='1'; chk.textContent='Check answers';
+  chk.onclick=()=>{
+    let allRight=true;
+    item.gaps.forEach((ans,i)=>{
+      const inp=document.getElementById('gap-'+i); if(!inp)return;
+      const val=(inp.value||'').trim().toLowerCase();
+      const correct=ans.toLowerCase();
+      const ok=val===correct||val.includes(correct)||correct.includes(val);
+      inp.classList.add(ok?'correct-g':'wrong-g');
+      if(!ok){ inp.value=ans; allRight=false; }
+    });
+    chk.textContent=allRight?'✅ All correct!':'❌ Gaps filled in for you';
+    chk.disabled=true;
+    const nxtBtn=document.createElement('button'); nxtBtn.className='btn btn-primary'; nxtBtn.style.flex='1';
+    nxtBtn.textContent=cur.fitgIdx<total-1?'Next →':'Done ✓';
+    nxtBtn.onclick=()=>{ if(cur.fitgIdx<total-1){ cur.fitgIdx++; renderModeContent(); } else { showToast('Fill-in-the-gaps complete! 🎯'); } };
+    acts.appendChild(nxtBtn);
+    if(allRight) S.streak=(S.streak||0)+1; else S.streak=0; save();
+  };
+  acts.appendChild(chk); c.appendChild(acts);
+}
+
+// ── RESULTS ──
+function showResults(pct, wrongList){
+  showScreen('results');
+  const circle=document.getElementById('score-circ');
+  const offset=314-(pct/100)*314;
+  setTimeout(()=>{ circle.style.transition='stroke-dashoffset 1.2s ease'; circle.style.strokeDashoffset=offset; },100);
+  document.getElementById('res-pct').textContent=pct+'%';
+  document.getElementById('res-icon').textContent=pct>=80?'🌟':pct>=60?'🎯':pct>=40?'📖':'💪';
+  document.getElementById('res-title').textContent=pct>=70?'Topic mastered!':pct>=40?'Getting there...':'Keep practising';
+  document.getElementById('res-sub').textContent=pct>=70?`${cur.topic.name} — marked complete. Keep the momentum going.`:`${cur.topic.name} — review the wrong answers below, then retry before moving on.`;
+
+  if(!S.scores[cur.topic.id]||pct>(S.scores[cur.topic.id].pct||0)){ S.scores[cur.topic.id]={pct}; save(); }
+  renderHome();
+
+  const ws=document.getElementById('wrong-section'); const wl=document.getElementById('wrong-list');
+  if(wrongList&&wrongList.length){
+    ws.style.display='block';
+    wl.innerHTML=wrongList.map(w=>`<div class="wr-item"><div class="wr-q">${w.q}</div><div class="wr-a"><span>Answer: </span>${w.a}</div></div>`).join('');
+  } else ws.style.display='none';
+}
+
+function retryMode(){ showScreen('topic'); cur.qIdx=0; cur.fcIdx=0; cur.qResults=[]; cur.wrongList=[]; cur.fcResults=[]; renderModeContent(); }
+
+// ── UTILS ──
+function showScreen(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id+'-screen').classList.add('active'); window.scrollTo(0,0); if(currentUtterance){ window.speechSynthesis.cancel(); currentUtterance=null; } quizPhase='answering'; }
+function goHome(){ renderHome(); showScreen('home'); }
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500); }
+</script>
+</body>
+</html>
